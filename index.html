@@ -2,24 +2,9 @@
 <html lang="pt" data-theme="dark" data-lang="pt">
 <head>
   <meta charset="UTF-8">
-<link rel="icon" href="favicon.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>André Aguiar</title>
   <meta name="description" content="Projetista FTTH, designer e criador de ferramentas digitais. Ilha da Madeira, Portugal.">
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="André Aguiar">
-  <meta property="og:url" content="https://andreaguiar.org/">
-  <meta property="og:title" content="André Aguiar — Projetista FTTH & Designer">
-  <meta property="og:description" content="Projetista FTTH, designer e criador de ferramentas digitais. Ilha da Madeira, Portugal.">
-  <meta property="og:image" content="https://andreaguiar.org/favicon.png">
-  <meta property="og:locale" content="pt_PT">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="André Aguiar — Projetista FTTH & Designer">
-  <meta name="twitter:description" content="Projetista FTTH, designer e criador de ferramentas digitais. Madeira, Portugal.">
-  <meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
-  <!-- Theme/lang init (prevents flash of unstyled theme) -->
-  <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -71,8 +56,8 @@
     .nav a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
     .nav a:hover { color: var(--text); }
     .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
-    .lang-btn { font-size: 12px; font-weight: 500; padding: 7px 14px; background: transparent; border: none; cursor: pointer; color: var(--muted); font-family: 'Instrument Sans', sans-serif; letter-spacing: .04em; transition: background .15s, color .15s; }
-    .lang-btn.active { background: var(--gold); color: var(--bg); }
+    .lang-btn { font-size: 12px; font-weight: 500; padding: 7px 13px; background: transparent; border: none; cursor: pointer; color: var(--muted); font-family: 'Instrument Sans', sans-serif; letter-spacing: .04em; transition: background .15s, color .15s; }
+    .lang-btn.active { background: var(--text); color: var(--bg); }
     .lang-btn:not(.active):hover { color: var(--text); }
     .theme-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--muted); transition: border-color .2s, color .2s; }
     .theme-btn:hover { border-color: var(--border2); color: var(--text); }
@@ -80,18 +65,12 @@
     .i-sun, .i-moon { display: none; }
     [data-theme="light"] .i-sun  { display: block; }
     [data-theme="dark"]  .i-moon { display: block; }
-    /* ── LOGO (navbar) ── */
-    .logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); flex-shrink: 0; }
-    .logo-divider { width: 1px; height: 20px; background: var(--gold); opacity: .4; flex-shrink: 0; }
-    .logo-name { font-family: 'Instrument Serif', serif; font-size: 19px; font-style: italic; font-weight: 400; letter-spacing: -.015em; white-space: nowrap; line-height: 1; }
-    .logo-name em { font-style: italic; color: var(--gold); }
-
     .sec { padding: 64px 0; border-bottom: 1px solid var(--border); }
     .sec:last-of-type { border-bottom: none; }
     .sec-label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--hint); margin-bottom: 32px; }
     .btn-outline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border2); background: transparent; color: var(--muted); text-decoration: none; font-family: inherit; transition: border-color .2s, color .2s; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .btn-solid { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--gold); background: var(--gold); color: var(--bg); text-decoration: none; transition: opacity .2s; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--text); background: var(--text); color: var(--bg); text-decoration: none; transition: opacity .2s; }
     .btn-solid:hover { opacity: .82; }
     .hero {
       padding: 100px 0 88px;
@@ -182,42 +161,6 @@
     .design-card:hover .design-arrow { transform: translate(2px,-2px); color: var(--gold); }
     .behance-link { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .behance-link:hover { color: var(--gold); }
-    /* ── NAV DROPDOWN ── */
-    .nav-has-drop { position: relative; display: flex; align-items: center; }
-    .nav-drop-trigger { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .2s; display: inline-flex; align-items: center; gap: 3px; cursor: default; background: none; border: none; padding: 0; font-family: inherit; }
-    .nav-drop-trigger::after { content: ''; display: inline-block; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 3.5px solid currentColor; opacity: .5; transition: transform .2s, opacity .2s; margin-top: 1px; }
-    .nav-has-drop:hover .nav-drop-trigger, .nav-drop-trigger.is-open { color: var(--text); }
-    .nav-drop-trigger.is-open::after { transform: rotate(180deg); opacity: 1; }
-
-    .nav-drop {
-      position: fixed;
-      width: 376px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.18), 0 2px 10px rgba(0,0,0,.08);
-      padding: 7px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) translateY(-6px);
-      transition: opacity .18s ease, transform .18s ease;
-      z-index: 999;
-    }
-    .nav-drop.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-    .nd-item { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; text-decoration: none; transition: background .15s; }
-    .nd-item:not(.nd-maint):hover { background: var(--surface2); }
-    .nd-icon { width: 30px; height: 30px; flex-shrink: 0; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; transition: border-color .15s; }
-    .nd-item:hover .nd-icon { border-color: var(--gold); }
-    .nd-icon svg { width: 13px; height: 13px; stroke: var(--gold); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .nd-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .nd-name { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.3; display: block; }
-    .nd-tag { font-size: 10px; color: var(--hint); letter-spacing: .05em; text-transform: uppercase; display: block; }
-    .nd-maint { opacity: .42; cursor: default; }
-    .nd-maint .nd-tag { border: 1px dashed var(--hint); border-radius: 20px; padding: 1px 6px; display: inline-block; margin-top: 1px; }
-
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 12px; }
     .t-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
     .t-card:hover { border-color: var(--gold); background: var(--surface2); transform: translateY(-3px); }
@@ -233,30 +176,6 @@
     .t-card:hover .t-arrow { transform: translate(3px,-3px); color: var(--gold); }
     .t-card.soon { pointer-events: none; opacity: .72; }
     .t-card.soon:hover { border-color: var(--border); background: var(--surface); transform: none; }
-    .t-card.manutencao { pointer-events: none; opacity: .6; }
-    .t-card.manutencao:hover { border-color: var(--border); background: var(--surface); transform: none; }
-    .t-badge-manut { font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: var(--bg); color: var(--hint); text-transform: uppercase; letter-spacing: .07em; border: 1px dashed var(--hint); display: flex; align-items: center; gap: 5px; }
-    .t-badge-manut::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--hint); animation: blink 1.4s ease-in-out infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-    .t-badge-ram { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; background: var(--gold); color: var(--bg); text-transform: uppercase; letter-spacing: .07em; flex-shrink: 0; }
-    .t-foot-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    /* ── SUGGEST BOX ── */
-    .suggest-trigger-wrap { margin-top: 10px; }
-    .suggest-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; border: 1px solid var(--border); border-radius: 20px; background: transparent; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 500; color: var(--hint); cursor: pointer; transition: border-color .2s, color .2s; letter-spacing: .02em; }
-    .suggest-trigger:hover { border-color: var(--gold); color: var(--gold); }
-    .suggest-expand { overflow: hidden; max-height: 0; transition: max-height .4s cubic-bezier(.4,0,.2,1), opacity .3s; opacity: 0; pointer-events: none; }
-    .suggest-expand.open { max-height: 500px; opacity: 1; pointer-events: auto; }
-    .suggest-inner { padding-top: 14px; }
-    .suggest-textarea { width: 100%; min-height: 100px; padding: 12px 14px; font-family: 'Instrument Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border2); border-radius: 10px; resize: none; outline: none; transition: border-color .2s; line-height: 1.6; }
-    .suggest-textarea:focus { border-color: var(--gold); }
-    .suggest-textarea::placeholder { color: var(--hint); }
-    .suggest-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 8px; }
-    .suggest-feedback { font-size: 12.5px; }
-    .suggest-feedback.ok  { color: #4caf7d; }
-    .suggest-feedback.err { color: #c0392b; }
-    .suggest-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px; background: var(--gold); color: var(--bg); border: none; border-radius: 8px; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity .2s; }
-    .suggest-btn:hover { opacity: .82; }
-    .suggest-btn:disabled { opacity: .5; cursor: default; }
     .t-soon {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
@@ -270,6 +189,8 @@
     footer p { font-size: 12px; color: var(--hint); }
     footer a { color: var(--hint); text-decoration: none; transition: color .2s; }
     footer a:hover { color: var(--muted); }
+    .hidden-link { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--border); margin-left: 10px; opacity: .35; transition: opacity .2s, background .2s, transform .2s; vertical-align: middle; }
+    .hidden-link:hover { opacity: 1; background: var(--gold); transform: scale(1.4); }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
       .hero { padding: 64px 0 52px; }
@@ -288,50 +209,14 @@
 <header>
   <div class="wrap">
     <nav class="topbar">
-      <a class="logo" href="#">
-        <svg width="26" height="26" viewBox="0 0 44 44" fill="none" color="var(--gold)" aria-hidden="true">
-          <circle cx="22" cy="22" r="19.5" stroke="currentColor" stroke-width="1.4"/>
-          <circle cx="22" cy="22" r="12" stroke="currentColor" stroke-width="0.85" opacity=".5"/>
-          <circle cx="22" cy="22" r="2.4" fill="currentColor" opacity=".7"/>
-          <polygon points="22,0.5 23.5,4 22,2.8 20.5,4" fill="currentColor"/>
-          <polygon points="22,43.5 20.5,40 22,41.2 23.5,40" fill="currentColor"/>
-          <polygon points="43.5,22 40,20.5 41.2,22 40,23.5" fill="currentColor"/>
-          <polygon points="0.5,22 4,23.5 2.8,22 4,20.5" fill="currentColor"/>
-          <g stroke="currentColor" opacity=".7">
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(15 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(30 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="6.2" stroke-width="1.1"  transform="rotate(45 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(60 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(75 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(105 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(120 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="6.2" stroke-width="1.1"  transform="rotate(135 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(150 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(165 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(195 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(210 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="6.2" stroke-width="1.1"  transform="rotate(225 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(240 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(255 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(285 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(300 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="6.2" stroke-width="1.1"  transform="rotate(315 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(330 22 22)"/>
-            <line x1="22" y1="2.5" x2="22" y2="5.2" stroke-width="0.85" transform="rotate(345 22 22)"/>
-          </g>
-        </svg>
-        <div class="logo-divider"></div>
-        <span class="logo-name">André <em>Aguiar</em></span>
-      </a>
+      <a class="logo" href="#">André <em>Aguiar</em></a>
       <div class="nav">
         <a lang="pt" href="#sobre">Sobre</a>
         <a lang="en" href="#sobre">About</a>
         <a href="#notion">Notion</a>
         <a href="#design">Design</a>
-        <div class="nav-has-drop" id="navHasDrop">
-          <button class="nav-drop-trigger" lang="pt" id="ndTriggerPT">Ferramentas</button>
-          <button class="nav-drop-trigger" lang="en" id="ndTriggerEN">Tools</button>
-        </div>
+        <a lang="pt" href="#ferramentas">Ferramentas</a>
+        <a lang="en" href="#ferramentas">Tools</a>
         <a href="cv.html">CV</a>
         <div class="lang-toggle">
           <button class="lang-btn active" id="btnPT">PT</button>
@@ -414,10 +299,10 @@
           <span lang="pt">Fibra de dia,<br><em>design</em> &amp; código à noite.</span>
           <span lang="en">Fibre by day,<br><em>design</em> &amp; code by night.</span>
         </h2>
-        <p lang="pt">Sou <strong>Projetista FTTH</strong>, onde desenvolvo projetos de redes de fibra ótica de raiz. Gosto de sistemas que funcionam, sejam infraestruturas de telecomunicações ou interfaces limpas.</p>
-        <p lang="en">I'm an <strong>FTTH Designer</strong>, developing fibre optic network projects from scratch. I like systems that work, whether that's telecom infrastructure or clean interfaces.</p>
-        <p lang="pt">O design e o webdesign entraram cedo na minha vida e nunca mais saíram. Logos, websites, interfaces, templates, cada projeto é uma forma diferente de resolver o mesmo problema: Comunicar.</p>
-        <p lang="en">Design and webdesign came into my life early and never left. Logos, websites, interfaces, templates — each project is a different way of solving the same problem: Communicate.</p>
+        <p lang="pt">Sou <strong>Projetista FTTH</strong>, onde desenvolvo projetos de redes de fibra ótica de raiz — desde o levantamento técnico até à entrega final. Gosto de sistemas que funcionam, sejam infraestruturas de telecomunicações ou interfaces limpas.</p>
+        <p lang="en">I'm an <strong>FTTH Designer</strong>, developing fibre optic network projects from scratch — from technical survey through to final delivery. I like systems that work, whether that's telecom infrastructure or clean interfaces.</p>
+        <p lang="pt">O design e o webdesign entraram cedo na minha vida e nunca mais saíram. Logos, websites, interfaces, templates — cada projeto é uma forma diferente de resolver o mesmo problema: comunicar com clareza.</p>
+        <p lang="en">Design and webdesign came into my life early and never left. Logos, websites, interfaces, templates — each project is a different way of solving the same problem: communicating clearly.</p>
       </div>
       <div class="about-right">
         <a class="link-card" href="cv.html">
@@ -444,7 +329,7 @@
     <p class="sec-label" lang="en">notion templates</p>
     <div class="notion-feature">
       <div class="notion-text">
-        <h2><span lang="pt">Templates Notion,<br><em>Notion Simplificado.</em></span><span lang="en">Personal organisation,<br><em>simplified.</em></span></h2>
+        <h2><span lang="pt">Organização pessoal,<br><em>simplificada.</em></span><span lang="en">Personal organisation,<br><em>simplified.</em></span></h2>
         <p lang="pt">Crio <strong>templates Notion</strong> focados em produtividade e organização do dia a dia. Disponíveis no Gumroad — gratuitos e pagos — desenhados com atenção ao detalhe.</p>
         <p lang="en">I build <strong>Notion templates</strong> focused on productivity and day-to-day organisation. Available on Gumroad — free and paid — designed with care.</p>
         <p lang="pt">Não é um negócio — é um hobby com impacto real. Cada download é alguém que encontrou valor no que construí.</p>
@@ -488,13 +373,10 @@
         </div>
       </a>
     </div>
-    <div style="margin-top:32px;">
-      <a class="btn-solid" href="https://www.behance.net/andreaguiar007" target="_blank" rel="noopener" style="font-size:14px;padding:13px 28px;border-radius:10px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6m0 0H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h7"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        <span lang="pt">Ver portfólio completo no Behance</span>
-        <span lang="en">View full portfolio on Behance</span>
-      </a>
-    </div>
+    <a class="behance-link" href="https://www.behance.net/andreaguiar007" target="_blank" rel="noopener">
+      <span lang="pt">Ver portfólio completo no Behance ↗</span>
+      <span lang="en">View full portfolio on Behance ↗</span>
+    </a>
   </section>
   <section class="sec" id="ferramentas">
     <p class="sec-label" lang="pt">ferramentas &amp; calculadoras</p>
@@ -508,7 +390,7 @@
         <h3 lang="en">Solar energy calculator</h3>
         <p lang="pt">Estima a produção anual de painéis fotovoltaicos, poupança na fatura elétrica e retorno do investimento.</p>
         <p lang="en">Estimates annual panel output, electricity bill savings and return on investment.</p>
-        <div class="t-foot"><div class="t-foot-tags"><span class="t-tag" lang="pt">energia</span><span class="t-tag" lang="en">energy</span><span class="t-badge-ram" title="Específico para a Região Autónoma da Madeira">Madeira</span></div><span class="t-arrow">↗</span></div>
+        <div class="t-foot"><span class="t-tag" lang="pt">energia</span><span class="t-tag" lang="en">energy</span><span class="t-arrow">↗</span></div>
       </a>
 
       <a class="t-card" href="emprestimos.html">
@@ -521,9 +403,10 @@
         <div class="t-foot"><span class="t-tag" lang="pt">finanças</span><span class="t-tag" lang="en">finance</span><span class="t-arrow">↗</span></div>
       </a>
 
-      <a class="t-card" href="juros-compostos.html">
+      <a class="t-card soon" href="#">
         <div class="t-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
         <span class="t-num">03</span>
+        <span class="t-soon"><span lang="pt">Brevemente</span><span lang="en">Coming soon</span></span>
         <h3 lang="pt">Calculadora de juros compostos</h3>
         <h3 lang="en">Compound interest calculator</h3>
         <p lang="pt">Visualiza o crescimento do capital ao longo do tempo com contribuições regulares.</p>
@@ -531,60 +414,29 @@
         <div class="t-foot"><span class="t-tag" lang="pt">investimento</span><span class="t-tag" lang="en">investment</span><span class="t-arrow">↗</span></div>
       </a>
 
-      <a class="t-card" href="amortizacao.html">
+      <a class="t-card soon" href="#">
         <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg></div>
         <span class="t-num">04</span>
+        <span class="t-soon"><span lang="pt">Brevemente</span><span lang="en">Coming soon</span></span>
         <h3 lang="pt">Prestação após amortização antecipada</h3>
         <h3 lang="en">Payment after early repayment</h3>
-        <p lang="pt">Calcula a nova prestação ou novo prazo após uma amortização antecipada. Compara amortizar vs investir.</p>
-        <p lang="en">Calculates the new payment or new term after early repayment. Compares prepaying vs investing.</p>
+        <p lang="pt">Calcula a nova prestação mensal após uma amortização antecipada de crédito.</p>
+        <p lang="en">Calculates the new monthly payment after an early partial loan repayment.</p>
         <div class="t-foot"><span class="t-tag" lang="pt">crédito</span><span class="t-tag" lang="en">credit</span><span class="t-arrow">↗</span></div>
       </a>
 
-      <a class="t-card" href="eletrico-vs-combustao.html">
+      <a class="t-card soon" href="#">
         <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4 1 4H5z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M17 11V7"/></svg></div>
         <span class="t-num">05</span>
-        <h3 lang="pt">Carro eléctrico vs combustão</h3>
-        <h3 lang="en">Electric vs combustion car</h3>
-        <p lang="pt">Compara o custo total ao longo dos anos. Descobre o ano de paridade e o CO₂ evitado.</p>
-        <p lang="en">Compares total cost over the years. Discover the parity year and CO₂ avoided.</p>
+        <span class="t-soon"><span lang="pt">Brevemente</span><span lang="en">Coming soon</span></span>
+        <h3 lang="pt">Carro elétrico vs gasolina</h3>
+        <h3 lang="en">Electric vs petrol car</h3>
+        <p lang="pt">Compara o custo total de propriedade entre veículo elétrico e combustão ao longo dos anos.</p>
+        <p lang="en">Compares the total cost of ownership between electric and combustion vehicles over the years.</p>
         <div class="t-foot"><span class="t-tag" lang="pt">mobilidade</span><span class="t-tag" lang="en">mobility</span><span class="t-arrow">↗</span></div>
       </a>
 
-      <a class="t-card" href="pre-reforma.html">
-        <div class="t-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
-        <span class="t-num">06</span>
-        <h3 lang="pt">Simulador de Pré-Reforma</h3>
-        <h3 lang="en">Pre-Retirement Simulator</h3>
-        <p lang="pt">Calcule a prestação máxima de pré-reforma para trabalhadores da administração pública da RAM.</p>
-        <p lang="en">Calculate the maximum pre-retirement allowance for RAM public administration workers.</p>
-        <div class="t-foot"><div class="t-foot-tags"><span class="t-tag" lang="pt">reforma</span><span class="t-tag" lang="en">retirement</span><span class="t-badge-ram" title="Específico para a Região Autónoma da Madeira">Madeira</span></div><span class="t-arrow">↗</span></div>
-      </a>
-
     </div>
-
-    <div class="suggest-trigger-wrap">
-      <button class="suggest-trigger" onclick="toggleSuggest()" id="suggestTrigger" aria-expanded="false" aria-controls="suggestExpand">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        <span lang="pt">Sugerir calculadora</span>
-        <span lang="en">Suggest a calculator</span>
-      </button>
-    </div>
-
-    <div class="suggest-expand" id="suggestExpand">
-      <div class="suggest-inner">
-        <textarea class="suggest-textarea" id="suggestText" placeholder="Ex: &quot;Uma calculadora de IRS para trabalhadores independentes na Madeira&quot;..." rows="4"></textarea>
-        <div class="suggest-footer">
-          <span class="suggest-feedback" id="suggestFeedback"></span>
-          <button class="suggest-btn" id="suggestBtn" onclick="enviarSugestao()">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            <span lang="pt">Enviar sugestão</span>
-            <span lang="en">Send suggestion</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
   </section>
 
 </div>
@@ -592,74 +444,13 @@
 
 <div class="wrap">
   <footer>
-    <div class="f-left"></div>
-    <p><a href="mailto:me@andreaguiar.org">me@andreaguiar.org</a> · <a href="cv.html">CV</a> · <a href="https://www.behance.net/andreaguiar007" target="_blank" rel="noopener">Behance</a></p>
+    <div class="f-left">
+      <div class="dot"></div>
+      <p lang="pt">online · Ilha da Madeira, Portugal</p>
+      <p lang="en">online · Madeira Island, Portugal</p>
+    </div>
+    <p><a href="mailto:me@andreaguiar.org">me@andreaguiar.org</a> · <a href="cv.html">CV</a> · <a href="https://www.behance.net/andreaguiar007" target="_blank" rel="noopener">Behance</a><a class="hidden-link" href="pf-bombeiros.html" aria-label="pf" title="pf"></a></p>
   </footer>
-</div>
-
-<!-- NAV DROPDOWN PANEL -->
-<div class="nav-drop" id="navDrop" role="menu">
-
-  <a class="nd-item" href="solar.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Energia solar</span>
-      <span class="nd-name" lang="en">Solar energy</span>
-      <span class="nd-tag" lang="pt">energia</span>
-      <span class="nd-tag" lang="en">energy</span>
-    </span>
-  </a>
-
-  <a class="nd-item" href="emprestimos.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Empréstimos</span>
-      <span class="nd-name" lang="en">Loan calculator</span>
-      <span class="nd-tag" lang="pt">finanças</span>
-      <span class="nd-tag" lang="en">finance</span>
-    </span>
-  </a>
-
-  <a class="nd-item" href="juros-compostos.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Juros compostos</span>
-      <span class="nd-name" lang="en">Compound interest</span>
-      <span class="nd-tag" lang="pt">investimento</span>
-      <span class="nd-tag" lang="en">investment</span>
-    </span>
-  </a>
-
-  <a class="nd-item" href="amortizacao.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Amortização antecipada</span>
-      <span class="nd-name" lang="en">Early repayment</span>
-      <span class="nd-tag" lang="pt">crédito</span>
-      <span class="nd-tag" lang="en">credit</span>
-    </span>
-  </a>
-
-  <a class="nd-item" href="eletrico-vs-combustao.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4 1 4H5z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M17 11V7"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Eléctrico vs Combustão</span>
-      <span class="nd-name" lang="en">EV vs Combustion</span>
-      <span class="nd-tag" lang="pt">mobilidade</span>
-      <span class="nd-tag" lang="en">mobility</span>
-    </span>
-  </a>
-
-  <a class="nd-item" href="pre-reforma.html">
-    <span class="nd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
-    <span class="nd-body">
-      <span class="nd-name" lang="pt">Pré-Reforma RAM</span>
-      <span class="nd-name" lang="en">Pre-Retirement RAM</span>
-      <span class="nd-tag" lang="pt">madeira</span>
-      <span class="nd-tag" lang="en">madeira</span>
-    </span>
-  </a>
-
 </div>
 
 <script>
@@ -683,100 +474,6 @@
   setLang(savedLang);
   btnPT.addEventListener('click', () => setLang('pt'));
   btnEN.addEventListener('click', () => setLang('en'));
-
-  // ── NAV DROPDOWN ──
-  const navHas  = document.getElementById('navHasDrop');
-  const navDrop = document.getElementById('navDrop');
-  const triggers = navHas.querySelectorAll('.nav-drop-trigger');
-  let leaveTimer;
-
-  function openDrop() {
-    clearTimeout(leaveTimer);
-    const hdr  = document.querySelector('header');
-    const rect = navHas.getBoundingClientRect();
-    const hdrB = hdr.getBoundingClientRect().bottom;
-    navDrop.style.top  = (hdrB + 8) + 'px';
-    navDrop.style.left = (rect.left + rect.width / 2) + 'px';
-    navDrop.classList.add('open');
-    triggers.forEach(t => t.classList.add('is-open'));
-  }
-  function closeDrop() {
-    leaveTimer = setTimeout(() => {
-      navDrop.classList.remove('open');
-      triggers.forEach(t => t.classList.remove('is-open'));
-    }, 160);
-  }
-
-  navHas .addEventListener('mouseenter', openDrop);
-  navHas .addEventListener('mouseleave', closeDrop);
-  navDrop.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
-  navDrop.addEventListener('mouseleave', closeDrop);
-
-  // close on outside click
-  document.addEventListener('click', e => {
-    if (!navHas.contains(e.target) && !navDrop.contains(e.target)) closeDrop();
-  });
-
-  // ── SUGGEST BOX ──
-  const suggestTrigger  = document.getElementById('suggestTrigger');
-  const suggestExpand   = document.getElementById('suggestExpand');
-  const suggestText     = document.getElementById('suggestText');
-  const suggestBtn      = document.getElementById('suggestBtn');
-  const suggestFeedback = document.getElementById('suggestFeedback');
-
-  function toggleSuggest() {
-    const isOpen = suggestExpand.classList.toggle('open');
-    suggestTrigger.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) setTimeout(() => suggestText.focus(), 50);
-  }
-
-  async function enviarSugestao() {
-    const text = suggestText.value.trim();
-    if (!text) return;
-
-    suggestBtn.disabled = true;
-    suggestFeedback.className = 'suggest-feedback';
-    suggestFeedback.textContent = '…';
-
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: '9fe4c6f3-ffa5-4ebf-9cde-be958d85c129',
-          subject: 'Sugestão de calculadora — andreaguiar.org',
-          mensagem: text,
-          from_name: 'andreaguiar.org'
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        suggestFeedback.className = 'suggest-feedback ok';
-        suggestFeedback.textContent = '✓ Enviado, obrigado!';
-        suggestText.value = '';
-        setTimeout(() => {
-          suggestFeedback.textContent = '';
-          if (suggestExpand.classList.contains('open')) {
-            suggestExpand.classList.remove('open');
-            suggestTrigger.setAttribute('aria-expanded', 'false');
-          }
-        }, 3000);
-      } else {
-        throw new Error(data.message || 'Erro');
-      }
-    } catch {
-      suggestFeedback.className = 'suggest-feedback err';
-      suggestFeedback.textContent = 'Erro ao enviar. Tenta mais tarde.';
-    } finally {
-      suggestBtn.disabled = false;
-    }
-  }
-
-  if (suggestText) {
-    suggestText.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) enviarSugestao();
-    });
-  }
 </script>
 </body>
 </html>

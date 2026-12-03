@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark" data-lang="pt">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitor de Tensão — André Aguiar</title>
+<meta name="description" content="Escreve os valores do medidor de tensão e vê em que classe ficam, segundo a classificação europeia (ESH 2023). Gratuito, sem registos.">
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="André Aguiar">
+<meta property="og:url" content="https://andreaguiar.org/leitor-tensao.html">
+<meta property="og:title" content="Leitor de Tensão — André Aguiar">
+<meta property="og:description" content="Escreve os valores do medidor de tensão e vê em que classe ficam, segundo a classificação europeia (ESH 2023). Gratuito.">
+<meta property="og:image" content="https://andreaguiar.org/favicon.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Leitor de Tensão — André Aguiar">
+<meta name="twitter:description" content="Vê em que classe fica a tua tensão arterial, segundo a classificação europeia.">
+<meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+<!-- Theme/lang init (prevents flash of unstyled theme) -->
+<script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/calc.css">
+<style>
+/* page tokens on top of calc.css */
+:root{--c-hint:#8a8f9e;--alarm:#a3253a}
+html[data-theme="dark"]{--c-hint:#6f6a64}
+body{overflow-x:clip}
+
+/* ── HERO ── */
+.hero-body{max-width:840px;margin:0 auto;padding:3.5rem 1.5rem 4rem;text-align:center}
+.hero h1{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(2rem,5vw,3.25rem);
+  font-weight:400;line-height:1.12;
+  color:var(--c-text);letter-spacing:-.025em;margin-bottom:.85rem;
+}
+.hero h1 em{font-style:italic;color:var(--c-accent)}
+.hero-sub{font-size:16px;color:var(--c-text2);max-width:520px;margin:0 auto 1rem;line-height:1.65}
+
+/* ── MAIN ── */
+.lt{max-width:960px;margin:0 auto;padding:2.5rem 32px 5rem}
+.lt *{min-width:0}
+.lt em{font-style:italic;color:var(--c-accent)}
+.lt input:focus-visible,.lt button:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+.serif-h{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.015em;line-height:1.15;color:var(--c-text)}
+
+.main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-areas:"bar bar" "in disp" "in chart";gap:24px 32px;align-items:start}
+.bar{grid-area:bar;display:none}
+
+/* inputs */
+.panel{grid-area:in;align-self:stretch;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
+.panel h2{font-size:24px;margin-bottom:16px}
+.rt{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--c-text)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.read label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--c-text2);font-weight:500}
+.read input{
+  font:500 18px/1.2 'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums;
+  padding:10px 8px;border:1px solid var(--c-border2);border-radius:8px;
+  background:var(--c-bg);color:var(--c-text);width:100%;-moz-appearance:textfield;
+}
+.read input::-webkit-inner-spin-button,.read input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.read input:focus{border-color:var(--c-accent);outline:none}
+.seg{display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-bg);margin:4px 0 16px}
+.seg label{flex:1;text-align:center;padding:10px 6px;font-size:14px;font-weight:500;color:var(--c-text2);cursor:pointer;position:relative;transition:background .15s,color .15s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--c-text);color:var(--c-bg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--c-accent);outline-offset:-2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:500 13px 'Instrument Sans',sans-serif;min-height:44px;padding:10px 20px;
+  border-radius:8px;border:1px solid var(--c-border2);background:transparent;
+  color:var(--c-text2);cursor:pointer;transition:border-color .2s,color .2s,background .2s;
+}
+.btn:hover{border-color:var(--c-accent);color:var(--c-accent)}
+.btn.add{width:100%;margin:0 0 16px}
+.btn.add.hl{border-color:var(--c-accent);color:var(--c-accent);background:color-mix(in srgb,var(--c-accent) 10%,transparent)}
+.note{font-size:12px;color:var(--c-hint);margin:14px 0 0;line-height:1.6}
+
+/* display */
+.disp{grid-area:disp}
+.display{background:var(--c-surface);border:1px solid var(--c-border);border-radius:16px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:center;box-shadow:var(--shadow)}
+.nums{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.num{display:flex;flex-direction:column}
+.num b{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c-text)}
+.num span{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--c-hint);margin-top:8px;white-space:nowrap}
+.chip{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,32px);line-height:1.1;letter-spacing:-.015em;color:var(--c-text)}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none}
+.verdict p{margin:6px 0 0;font-size:15px;color:var(--c-text2)}
+.extra{font-size:14px;color:var(--c-text2);margin:14px 2px 0;line-height:1.7}
+.alarm{background:var(--alarm);color:#fff;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:15px;line-height:1.6}
+
+/* chart */
+.chartbox{grid-area:chart}
+.chartbox h2{font-size:26px}
+.chartcard{background:var(--c-surface);border:1px solid var(--c-border);border-radius:16px;padding:18px 18px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.fig{position:relative;height:clamp(300px,36vw,400px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{stroke:none;font-family:'Instrument Sans',sans-serif}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.halo{animation:none;opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;border:1px solid var(--c-border);color:var(--c-text2)}
+.legend span i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend span.on{border-color:var(--c-accent);color:var(--c-text);background:var(--c-bg)}
+
+/* reference */
+.ref-sec{margin-top:56px;padding-top:48px;border-top:1px solid var(--c-border)}
+.label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--c-hint);margin:0 0 28px}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ref h2{font-size:28px;margin-bottom:16px}
+.scroll{overflow-x:auto}
+.lt table{border-collapse:collapse;width:100%;font-size:14px}
+.lt th,.lt td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--c-border)}
+.lt th{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--c-hint)}
+.lt td{color:var(--c-text2)}
+.lt td:first-child{color:var(--c-text);font-weight:500}
+.lt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lt tbody tr.on td{background:var(--c-surface);color:var(--c-text)}
+.lt tbody tr.on td:first-child{font-weight:600}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.lt ol{padding-left:20px;margin:0;color:var(--c-text2);font-size:15px;line-height:1.75}
+.lt ol li{margin-bottom:4px}
+.urg{background:var(--c-surface);border:1px solid var(--c-border);border-radius:12px;padding:18px 20px;margin-top:24px}
+.urg h3{font-size:21px;margin-bottom:6px}
+.urg p{margin:0;font-size:14px;color:var(--c-text2);line-height:1.65}
+
+/* ── FOOTER ── */
+.footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--c-border)}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.fcell{padding:.75rem 1rem;border:1px solid var(--c-border);border-radius:var(--r-sm);background:var(--c-surface)}
+.fcell-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--c-text3);margin-bottom:.4rem}
+.fcell-val{font-size:11px;color:var(--c-text2);line-height:1.7}
+.footer-note{text-align:center;font-size:11px;color:var(--c-text3);line-height:1.9}
+
+/* entrance, as on the other simulators */
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel,.disp,.chartbox{animation:up .35s ease both}
+.disp{animation-delay:.06s}.chartbox{animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){.panel,.disp,.chartbox{animation:none}}
+
+@media(max-width:720px){
+  .lt{padding:1.75rem 20px 4rem}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "disp" "in" "chart"}
+  .bar{display:flex;position:sticky;top:0;z-index:5;align-items:center;gap:10px;background:var(--c-bg);border:1px solid var(--c-border);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--c-text)}
+  .bar i{width:10px;height:10px;border-radius:50%;flex:none}
+  .bar b{font-family:'Instrument Serif',serif;font-weight:400;font-size:20px;white-space:nowrap}
+  .display{grid-template-columns:minmax(0,1fr);padding:22px}
+  .num b{font-size:48px}
+  .ref{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ref-sec{margin-top:44px;padding-top:40px}
+}
+@media(max-width:600px){.lt table{font-size:13px}.lt th,.lt td{padding:7px 4px}}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <nav class="hero-nav">
+    <a class="back-link" href="index.html#ferramentas">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5L3.5 7l5 4.5"/></svg>
+      <span lang="pt">Voltar ao início</span>
+      <span lang="en">Back to home</span>
+    </a>
+    <div class="nav-actions">
+      <div style="display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-surface)">
+        <button class="nav-btn active" id="btnPT">PT</button>
+        <button class="nav-btn" id="btnEN">EN</button>
+      </div>
+      <button class="nav-icon-btn" id="themeBtn" aria-label="Alternar tema">
+        <svg class="i-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="2.5"/><line x1="8" y1="13.5" x2="8" y2="15"/><line x1="1" y1="8" x2="2.5" y2="8"/><line x1="13.5" y1="8" x2="15" y2="8"/><line x1="3.05" y1="3.05" x2="4.1" y2="4.1"/><line x1="11.9" y1="11.9" x2="12.95" y2="12.95"/><line x1="12.95" y1="3.05" x2="11.9" y2="4.1"/><line x1="4.1" y1="11.9" x2="3.05" y2="12.95"/></svg>
+        <svg class="i-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="hero-body">
+    <h1>
+      <span lang="pt">Leitor de <em>tensão</em></span>
+      <span lang="en">Blood pressure <em>reader</em></span>
+    </h1>
+    <p class="hero-sub">
+      <span lang="pt">Escreve os valores do medidor e vê logo em que classe ficam, segundo a classificação europeia usada em Portugal.</span>
+      <span lang="en">Enter the values from your monitor and see straight away which category they fall into, using the European classification adopted in Portugal.</span>
+    </p>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="lt">
+<div class="main">
+  <div class="bar" id="bar" aria-hidden="true"><i id="barSw"></i><b id="barVal">—</b><span id="barCat"></span></div>
+
+  <form class="panel" id="form" autocomplete="off">
+    <h2 class="serif-h"><span lang="pt">Os teus <em>valores</em></span><span lang="en">Your <em>readings</em></span></h2>
+    <p class="rt"><span lang="pt">1.ª medição</span><span lang="en">1st reading</span></p>
+    <div class="read">
+      <label><span lang="pt">Máxima</span><span lang="en">Systolic</span><input id="s1" type="number" inputmode="numeric" min="50" max="260" placeholder="SYS"></label>
+      <label><span lang="pt">Mínima</span><span lang="en">Diastolic</span><input id="d1" type="number" inputmode="numeric" min="30" max="160" placeholder="DIA"></label>
+      <label><span lang="pt">Pulso</span><span lang="en">Pulse</span><input id="p1" type="number" inputmode="numeric" min="30" max="220" placeholder="PUL"></label>
+    </div>
+    <div id="m2" hidden>
+      <p class="rt"><span lang="pt">2.ª medição (1 a 2 min depois)</span><span lang="en">2nd reading (1–2 min later)</span></p>
+      <div class="read">
+        <label><span lang="pt">Máxima</span><span lang="en">Systolic</span><input id="s2" type="number" inputmode="numeric" min="50" max="260" placeholder="SYS"></label>
+        <label><span lang="pt">Mínima</span><span lang="en">Diastolic</span><input id="d2" type="number" inputmode="numeric" min="30" max="160" placeholder="DIA"></label>
+        <label><span lang="pt">Pulso</span><span lang="en">Pulse</span><input id="p2" type="number" inputmode="numeric" min="30" max="220" placeholder="PUL"></label>
+      </div>
+    </div>
+    <button type="button" id="add2" class="btn add"></button>
+    <p class="rt"><span lang="pt">Onde mediste?</span><span lang="en">Where did you measure?</span></p>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="ctx" id="ctxCasa" value="casa" checked><span lang="pt">Em casa</span><span lang="en">At home</span></label>
+      <label><input type="radio" name="ctx" id="ctxCons" value="cons"><span lang="pt">No médico</span><span lang="en">At the doctor's</span></label>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn" id="ex"><span lang="pt">Exemplo</span><span lang="en">Example</span></button>
+      <button type="button" class="btn" id="clr"><span lang="pt">Limpar</span><span lang="en">Clear</span></button>
+    </div>
+    <p class="note" id="sample"><span lang="pt">Estão preenchidos valores de exemplo: substitui pelos teus.</span><span lang="en">Example values are filled in: replace them with yours.</span></p>
+  </form>
+
+  <div class="disp">
+    <div class="display">
+      <div class="nums">
+        <div class="num"><b id="vS">—</b><span>SYS mmHg</span></div>
+        <div class="num"><b id="vD">—</b><span>DIA mmHg</span></div>
+        <div class="num"><b id="vP">—</b><span>PUL /min</span></div>
+      </div>
+      <div class="verdict">
+        <div class="chip"><i id="sw"></i><span id="cat"></span></div>
+        <p id="txt"></p>
+      </div>
+    </div>
+    <div class="extra" id="extra"></div>
+    <div class="alarm" id="alarm" hidden>
+      <span lang="pt"><b>180/120 ou mais.</b> Se houver dor no peito, falta de ar, dor de cabeça muito forte, alterações da visão ou da fala, ou fraqueza de um lado do corpo, liga 112. Sem sintomas, repete a medição em 5 minutos e contacta o médico hoje.</span>
+      <span lang="en"><b>180/120 or higher.</b> If there is chest pain, shortness of breath, a very severe headache, changes in vision or speech, or weakness on one side of the body, call 112. Without symptoms, repeat the reading in 5 minutes and contact your doctor today.</span>
+    </div>
+  </div>
+
+  <div class="chartbox">
+    <h2 class="serif-h"><span lang="pt">Onde fica a tua <em>leitura</em></span><span lang="en">Where your <em>reading</em> falls</span></h2>
+    <div class="chartcard">
+      <div class="fig" id="fig"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCE -->
+<section class="ref-sec">
+  <p class="label"><span lang="pt">Referência</span><span lang="en">Reference</span></p>
+  <div class="ref">
+    <div>
+      <h2 class="serif-h"><span lang="pt">Classificação para <em>adultos</em></span><span lang="en">Classification for <em>adults</em></span></h2>
+      <div class="scroll"><table>
+        <thead><tr>
+          <th><span lang="pt">Classe</span><span lang="en">Category</span></th>
+          <th><span lang="pt">Máxima</span><span lang="en">Systolic</span></th>
+          <th></th>
+          <th><span lang="pt">Mínima</span><span lang="en">Diastolic</span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <p class="note">
+        <span lang="pt">Basta um dos dois valores estar no intervalo; se caírem em classes diferentes, conta a mais alta. Em casa, considera-se hipertensão a partir de 135/85. Pulso normal em repouso: 60 a 100 por minuto.</span>
+        <span lang="en">One of the two values in the range is enough; if they fall into different categories, the higher one counts. At home, hypertension starts at 135/85. Normal resting pulse: 60 to 100 per minute.</span>
+      </p>
+    </div>
+    <div>
+      <h2 class="serif-h"><span lang="pt">Para medir <em>bem</em></span><span lang="en">Measuring <em>properly</em></span></h2>
+      <ol lang="pt">
+        <li>30 minutos antes: sem café, tabaco nem exercício.</li>
+        <li>5 minutos sentado, costas apoiadas, pés no chão, pernas descruzadas.</li>
+        <li>Braço apoiado à altura do coração, braçadeira em pele nua.</li>
+        <li>Se o valor sair fora do normal, repete 1 a 2 minutos depois e conta a média.</li>
+        <li>Na primeira vez mede nos dois braços e usa depois o que der mais alto.</li>
+        <li>Para uma ideia fiel: manhã e noite durante 7 dias.</li>
+      </ol>
+      <ol lang="en">
+        <li>30 minutes before: no coffee, smoking or exercise.</li>
+        <li>5 minutes seated, back supported, feet on the floor, legs uncrossed.</li>
+        <li>Arm supported at heart level, cuff on bare skin.</li>
+        <li>If the value is outside normal, repeat 1 to 2 minutes later and use the average.</li>
+        <li>The first time, measure both arms and from then on use the one that reads higher.</li>
+        <li>For a reliable picture: morning and evening for 7 days.</li>
+      </ol>
+      <div class="urg">
+        <h3 class="serif-h"><span lang="pt">Quando ligar <em>112</em></span><span lang="en">When to call <em>112</em></span></h3>
+        <p>
+          <span lang="pt">Tensão de 180/120 ou mais com dor no peito, falta de ar, dor de cabeça muito forte, alterações da visão ou da fala, ou fraqueza de um lado do corpo.</span>
+          <span lang="en">Blood pressure of 180/120 or higher with chest pain, shortness of breath, a very severe headache, changes in vision or speech, or weakness on one side of the body.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid" id="footer-grid"></div>
+  <p class="footer-note" id="footer-note"></p>
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let lang = 'pt';
+
+const ZC = ['#5b8fc9','#3f9a6b','#8ab558','#d8b13a','#e08a3c','#cc5a34','#a3253a'];
+const T = {
+  pt: {
+    z: [
+      ['Hipotensão','abaixo de 90','ou','abaixo de 60','Tensão baixa. Só preocupa se vier com sintomas: tonturas, visão turva, desmaio ou fraqueza.'],
+      ['Ótima','abaixo de 120','e','abaixo de 80','Valor ideal.'],
+      ['Normal','120–129','e/ou','80–84','Dentro do normal.'],
+      ['Normal-alta','130–139','e/ou','85–89','Ainda não é hipertensão, mas está perto. Vale a pena vigiar.'],
+      ['Hipertensão grau 1','140–159','e/ou','90–99','Hipertensão ligeira. Confirma com várias medições e fala com o médico de família.'],
+      ['Hipertensão grau 2','160–179','e/ou','100–109','Hipertensão moderada. Marca consulta com o médico.'],
+      ['Hipertensão grau 3','180 ou mais','e/ou','110 ou mais','Hipertensão grave. Fala com o médico com brevidade.']
+    ],
+    zl: ['Hipotensão','Ótima','Normal','Normal-alta','Grau 1','Grau 2','Grau 3'],
+    none: 'Sem valores', check: 'Verifica os valores', enter: 'Escreve a máxima e a mínima.',
+    range: 'Valores fora do intervalo possível. Confirma o que o aparelho mostra.',
+    order: 'A máxima tem de ser maior do que a mínima.',
+    avg2: 'Média de 2 medições.',
+    confirm: 'Fora do normal: faz uma 2.ª medição 1 a 2 minutos depois, para confirmar.',
+    homeHi: 'Acima de 135/85, o limite de hipertensão para medições em casa.',
+    homeLo: 'Abaixo de 135/85, o limite de hipertensão para medições em casa.',
+    clinic: 'No médico, o limite de hipertensão é 140/90.',
+    ish: 'Só a máxima está alta: chama-se hipertensão sistólica isolada.',
+    pLow: 'Pulso lento (abaixo de 60). Pode ser normal em quem treina; com tonturas ou cansaço, fala com o médico.',
+    pHigh: 'Pulso acelerado em repouso (acima de 100). Repete depois de 5 minutos sentado.',
+    pOk: 'Pulso normal em repouso (60 a 100).',
+    add: '+ Adicionar 2.ª medição', rem: 'Remover 2.ª medição',
+    ax: 'MÍNIMA · mmHg', ay: 'MÁXIMA · mmHg',
+    aria: 'Gráfico da máxima em função da mínima, com as classes de tensão',
+    fcells: [
+      {l:'Classificação', v:'ESH 2023 · Sociedade Europeia de Hipertensão<br>Adultos · valores em mmHg'},
+      {l:'Limites de hipertensão', v:'Medição em casa: 135/85<br>Medição no consultório: 140/90'},
+      {l:'Sobre', v:'Ferramenta informativa independente<br>Os valores ficam só no teu navegador'}
+    ],
+    fNote: 'Ferramenta meramente informativa. Não substitui a avaliação nem o diagnóstico do médico. Em caso de dúvida, fala com o teu médico de família.'
+  },
+  en: {
+    z: [
+      ['Hypotension','below 90','or','below 60','Low blood pressure. Only a concern if it comes with symptoms: dizziness, blurred vision, fainting or weakness.'],
+      ['Optimal','below 120','and','below 80','Ideal value.'],
+      ['Normal','120–129','and/or','80–84','Within the normal range.'],
+      ['High-normal','130–139','and/or','85–89','Not hypertension yet, but close. Worth keeping an eye on.'],
+      ['Grade 1 hypertension','140–159','and/or','90–99','Mild hypertension. Confirm with several readings and talk to your GP.'],
+      ['Grade 2 hypertension','160–179','and/or','100–109','Moderate hypertension. Book an appointment with your doctor.'],
+      ['Grade 3 hypertension','180 or more','and/or','110 or more','Severe hypertension. Talk to your doctor soon.']
+    ],
+    zl: ['Hypotension','Optimal','Normal','High-normal','Grade 1','Grade 2','Grade 3'],
+    none: 'No values', check: 'Check the values', enter: 'Enter the systolic and diastolic.',
+    range: 'Values outside the possible range. Check what the monitor shows.',
+    order: 'The systolic must be higher than the diastolic.',
+    avg2: 'Average of 2 readings.',
+    confirm: 'Outside normal: take a 2nd reading 1 to 2 minutes later to confirm.',
+    homeHi: 'Above 135/85, the hypertension threshold for home readings.',
+    homeLo: 'Below 135/85, the hypertension threshold for home readings.',
+    clinic: "At the doctor's, the hypertension threshold is 140/90.",
+    ish: 'Only the systolic is high: this is called isolated systolic hypertension.',
+    pLow: 'Slow pulse (below 60). Can be normal if you train; with dizziness or tiredness, talk to your doctor.',
+    pHigh: 'Fast resting pulse (above 100). Repeat after 5 minutes seated.',
+    pOk: 'Normal resting pulse (60 to 100).',
+    add: '+ Add 2nd reading', rem: 'Remove 2nd reading',
+    ax: 'DIASTOLIC · mmHg', ay: 'SYSTOLIC · mmHg',
+    aria: 'Chart of systolic against diastolic, with the blood pressure categories',
+    fcells: [
+      {l:'Classification', v:'ESH 2023 · European Society of Hypertension<br>Adults · values in mmHg'},
+      {l:'Hypertension thresholds', v:'Home reading: 135/85<br>Clinic reading: 140/90'},
+      {l:'About', v:'Independent informational tool<br>Values stay in your browser only'}
+    ],
+    fNote: "For information only. It does not replace a doctor's assessment or diagnosis. If in doubt, talk to your GP."
+  }
+};
+
+const EX = {s1:126, d1:82, p1:71};
+const ids = ['s1','d1','p1','s2','d2','p2'];
+const KEY = 'aa-tensao';
+let cur = null;
+
+function cat(s, d) {
+  const cs = s<120?1:s<130?2:s<140?3:s<160?4:s<180?5:6;
+  const cd = d<80?1:d<85?2:d<90?3:d<100?4:d<110?5:6;
+  let c = Math.max(cs, cd);
+  if (c <= 3 && (s < 90 || d < 60)) c = 0;
+  return c;
+}
+const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; };
+const ok = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+
+function read() {
+  const v = {}; ids.forEach(i => v[i] = num(i));
+  const ctx = $('ctxCons').checked ? 'cons' : 'casa';
+  if (!Number.isFinite(v.s1) || !Number.isFinite(v.d1)) return {empty:true, ctx};
+  const pairs = [[v.s1, v.d1]];
+  if (!$('m2').hidden && Number.isFinite(v.s2) && Number.isFinite(v.d2)) pairs.push([v.s2, v.d2]);
+  for (const [s, d] of pairs) {
+    if (!ok(s,50,260) || !ok(d,30,160)) return {err:'range', ctx};
+    if (s <= d) return {err:'order', ctx};
+  }
+  const avg = k => Math.round(pairs.reduce((a, p) => a + p[k], 0) / pairs.length);
+  const ps = (pairs.length === 2 ? [v.p1, v.p2] : [v.p1]).filter(p => ok(p,30,220));
+  return {s:avg(0), d:avg(1), p:ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, n:pairs.length, ctx};
+}
+
+function render() {
+  const t = T[lang];
+  const r = read(); cur = r; save();
+  const ex = $('extra'), al = $('alarm');
+  al.hidden = true;
+  $('add2').classList.remove('hl');
+  if (r.empty || r.err) {
+    $('vS').textContent = '—'; $('vD').textContent = '—'; $('vP').textContent = '—';
+    const head = r.err ? t.check : t.none;
+    $('cat').textContent = head;
+    $('txt').textContent = r.err ? t[r.err] : t.enter;
+    $('sw').style.background = 'var(--c-border2)';
+    ex.innerHTML = '';
+    $('barSw').style.background = 'var(--c-border2)'; $('barVal').textContent = '—'; $('barCat').textContent = head;
+    legend(-1); draw(); return;
+  }
+  const c = cat(r.s, r.d), z = t.z[c];
+  $('vS').textContent = r.s; $('vD').textContent = r.d; $('vP').textContent = r.p ?? '—';
+  $('cat').textContent = z[0]; $('txt').textContent = z[4]; $('sw').style.background = ZC[c];
+  $('barSw').style.background = ZC[c]; $('barVal').textContent = r.s + '/' + r.d; $('barCat').textContent = z[0];
+  const lines = [];
+  const high = c >= 3 || c === 0 || (r.ctx === 'casa' && (r.s >= 135 || r.d >= 85));
+  if (r.n === 2) lines.push(t.avg2);
+  else if (high) lines.push(t.confirm);
+  $('add2').classList.toggle('hl', r.n === 1 && high);
+  if (r.ctx === 'casa') lines.push(r.s >= 135 || r.d >= 85 ? t.homeHi : t.homeLo);
+  else lines.push(t.clinic);
+  if (r.s >= 140 && r.d < 90) lines.push(t.ish);
+  if (r.p != null) lines.push(r.p < 60 ? t.pLow : r.p > 100 ? t.pHigh : t.pOk);
+  ex.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+  al.hidden = !(r.s >= 180 || r.d >= 120);
+  legend(c); draw();
+}
+
+function table() {
+  $('tbody').innerHTML = T[lang].z.map((z, i) =>
+    `<tr><td><span class="sw" style="background:${ZC[i]}"></span>${z[0]}</td><td class="n">${z[1]}</td><td>${z[2]}</td><td class="n">${z[3]}</td></tr>`).join('');
+}
+function legend(on) {
+  $('legend').innerHTML = T[lang].z.map((z, i) => `<span class="${i === on ? 'on' : ''}"><i style="background:${ZC[i]}"></i>${z[0]}</span>`).join('');
+  document.querySelectorAll('#tbody tr').forEach((tr, i) => tr.classList.toggle('on', i === on));
+}
+
+const fig = $('fig');
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight; if (!W || !H) return;
+  const t = T[lang];
+  const sm = W < 520, fs = sm ? 12 : 14;
+  const m = {l:54, r:6, t:6, b:40};
+  const X0 = 40, X1 = 130, Y0 = 70, Y1 = 210;
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const x = v => m.l + (v - X0) / (X1 - X0) * pw;
+  const y = v => m.t + ph - (v - Y0) / (Y1 - Y0) * ph;
+  const r = cur, has = r && !r.empty && !r.err, ac = has ? cat(r.s, r.d) : -1;
+  const tint = i => `color-mix(in srgb, ${ZC[i]} ${i === ac ? 90 : ac < 0 ? 55 : 34}%, var(--c-bg))`;
+  const R = (a, b, c, e, i) => `<rect x="${x(a)}" y="${y(e)}" width="${x(b) - x(a)}" height="${y(c) - y(e)}" style="fill:${tint(i)};stroke:var(--c-surface);stroke-width:2"/>`;
+  let zones = R(40,130,70,210,6) + R(40,110,70,180,5) + R(40,100,70,160,4) + R(40,90,70,140,3) + R(40,85,70,130,2) + R(40,80,70,120,1) + R(40,60,70,140,0) + R(40,90,70,90,0);
+  const ux = pw / (X1 - X0), uy = ph / (Y1 - Y0);
+  const lab = [[6,41.5,195,88,30],[5,41.5,170,68,20],[4,41.5,150,58,20],[3,61.5,135,28.5,10],[2,61.5,125,23.5,10],[1,62,105,18,30]];
+  const tStyle = i => `font-family:'Instrument Serif',serif;font-style:italic;stroke:none;fill:${i === ac ? '#fff' : 'var(--c-text)'};opacity:${i === ac ? 1 : .62}`;
+  const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+  const cx = has ? x(cl(r.d, X0 + 1, X1 - 1)) : -99, cy = has ? y(cl(r.s, Y0 + 1, Y1 - 1)) : -99;
+  for (const [i, a, b, wu, hu] of lab) {
+    const tx = t.zl[i], tw = tx.length * fs * .46;
+    if (tw > wu * ux - 8 || hu * uy < fs + 4) continue;
+    if (cx > x(a) - 12 && cx < x(a) + tw + 12 && Math.abs(cy - y(b)) < fs) continue;
+    zones += `<text x="${x(a)}" y="${y(b) + fs * .35}" font-size="${fs}" style="${tStyle(i)}">${tx}</text>`;
+  }
+  if (20 * ux > fs + 6 && 70 * uy > fs * 6) zones += `<text transform="translate(${x(50) + fs * .35} ${y(105)}) rotate(-90)" text-anchor="middle" font-size="${fs}" style="${tStyle(0)}">${t.zl[0]}</text>`;
+  let g = `<defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" rx="12"/></clipPath></defs><g clip-path="url(#cp)">${zones}</g>`;
+  const tx = (sm ? [60,80,100,120] : [60,80,90,100,110,120]).filter(v => Math.abs(x(v) - cx) > 24);
+  const ty = (ph < 300 ? [90,120,140,180] : [90,120,140,160,180,200]).filter(v => Math.abs(y(v) - cy) > 16);
+  g += tx.map(v => `<text x="${x(v)}" y="${m.t + ph + 18}" text-anchor="middle" font-size="12" style="fill:var(--c-hint)">${v}</text>`).join('');
+  g += ty.map(v => `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" style="fill:var(--c-hint)">${v}</text>`).join('');
+  g += `<text x="${m.l + pw / 2}" y="${H - 3}" text-anchor="middle" font-size="11" letter-spacing="1.3" style="fill:var(--c-hint)">${t.ax}</text>`;
+  g += `<text transform="translate(12 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle" font-size="11" letter-spacing="1.3" style="fill:var(--c-hint)">${t.ay}</text>`;
+  if (has) {
+    g += `<path d="M${cx} ${cy}V${m.t + ph}M${cx} ${cy}H${m.l}" style="fill:none;stroke:var(--c-text);stroke-width:1.2;stroke-dasharray:2 4;opacity:.55"/>`;
+    g += `<text x="${cx}" y="${m.t + ph + 18}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--c-accent)">${r.d}</text>`;
+    g += `<text x="${m.l - 8}" y="${cy + 4}" text-anchor="end" font-size="13" font-weight="600" style="fill:var(--c-accent)">${r.s}</text>`;
+    g += `<circle class="halo" cx="${cx}" cy="${cy}" r="14" style="fill:var(--c-text);stroke:none"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="7" style="fill:var(--c-text);stroke:var(--c-surface);stroke-width:3"/>`;
+    const lbl = `${r.s}/${r.d}`, bw = lbl.length * 7.6 + 22, bh = 28;
+    const right = cx < m.l + pw - bw - 20, up = cy > m.t + bh + 18;
+    const bx = right ? cx + 12 : cx - 12 - bw, by = up ? cy - bh - 12 : cy + 12;
+    g += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${bh / 2}" style="fill:var(--c-text)"/>`;
+    g += `<text x="${bx + bw / 2}" y="${by + bh / 2 + 4.5}" text-anchor="middle" font-size="13" font-weight="600" letter-spacing=".4" style="fill:var(--c-bg);font-variant-numeric:tabular-nums">${lbl}</text>`;
+  }
+  fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.aria}">${g}</svg>`;
+}
+new ResizeObserver(draw).observe(fig);
+
+// ── STORAGE (only the 1st reading, only in this browser) ──
+function save() { try { const o = {}; ['s1','d1','p1'].forEach(i => o[i] = $(i).value); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+function show2(on) {
+  $('m2').hidden = !on;
+  $('add2').textContent = on ? T[lang].rem : T[lang].add;
+  if (!on) ['s2','d2','p2'].forEach(i => $(i).value = '');
+}
+function fill(o) { ids.forEach(i => $(i).value = o[i] ?? ''); show2(!!(o.s2 || o.d2)); }
+function load() {
+  let o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  $('ctxCasa').checked = true;
+  if (o && (o.s1 || o.d1)) { fill({s1:o.s1, d1:o.d1, p1:o.p1}); $('sample').hidden = true; }
+  else fill(EX);
+}
+$('add2').addEventListener('click', () => { const on = $('m2').hidden; show2(on); render(); if (on) $('s2').focus(); });
+$('form').addEventListener('input', () => { $('sample').hidden = true; render(); });
+$('form').addEventListener('change', render);
+$('form').addEventListener('submit', e => e.preventDefault());
+$('ex').addEventListener('click', () => { fill(EX); $('sample').hidden = false; render(); });
+$('clr').addEventListener('click', () => { fill({}); $('sample').hidden = true; render(); $('s1').focus(); });
+
+// ── FOOTER ──
+function footer() {
+  const t = T[lang];
+  $('footer-grid').innerHTML = t.fcells.map(c => `<div class="fcell"><div class="fcell-lbl">${c.l}</div><div class="fcell-val">${c.v}</div></div>`).join('');
+  $('footer-note').textContent = t.fNote;
+}
+
+// ── LANG ──
+const root = document.documentElement;
+const btnPT = $('btnPT'), btnEN = $('btnEN');
+function setLang(l) {
+  lang = l;
+  root.setAttribute('data-lang', l);
+  root.setAttribute('lang', l);
+  btnPT.classList.toggle('active', l === 'pt');
+  btnEN.classList.toggle('active', l === 'en');
+  try { localStorage.setItem('aa-lang', l); } catch (e) {}
+  $('add2').textContent = $('m2').hidden ? T[l].add : T[l].rem;
+  table(); footer(); render();
+}
+btnPT.addEventListener('click', () => setLang('pt'));
+btnEN.addEventListener('click', () => setLang('en'));
+
+// ── THEME ──
+$('themeBtn').addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('aa-theme', next); } catch (e) {}
+});
+
+// ── INIT ──
+let savedLang = 'pt';
+try { savedLang = localStorage.getItem('aa-lang') || 'pt'; } catch (e) {}
+load();
+setLang(savedLang === 'en' ? 'en' : 'pt');
+</script>
+</body>
+</html>

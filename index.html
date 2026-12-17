@@ -50,8 +50,11 @@
       background: var(--bg); transition: background .3s;
     }
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 17px 0; }
-    .logo { font-family: 'Instrument Serif', serif; font-size: 19px; text-decoration: none; color: var(--text); letter-spacing: -.015em; }
-    .logo em { font-style: italic; color: var(--gold); }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-top { font-size: 9px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); line-height: 1; }
+    .logo-bottom { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; color: var(--gold); letter-spacing: -.03em; line-height: 1.1; }
     .nav { display: flex; align-items: center; gap: 20px; }
     .nav a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
     .nav a:hover { color: var(--text); }
@@ -78,49 +81,55 @@
     .btn-solid { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 4px; border: 1px solid var(--text); background: var(--text); color: var(--bg); text-decoration: none; transition: opacity .2s; }
     .btn-solid:hover { opacity: .82; }
     .hero {
-      padding: 100px 0 88px;
       border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-      text-align: left;
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 56px;
+      min-height: 520px;
     }
-    .hero-bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      pointer-events: none; z-index: 0;
+    .hero-main {
+      padding: 52px 0 0 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; z-index: 1;
     }
-    .hero-content { position: relative; z-index: 1; }
-    .hero-kicker {
-      font-size: 11px; font-weight: 500; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--gold);
-      margin-bottom: 28px;
-      display: flex; align-items: center; justify-content: flex-start; gap: 14px;
-      opacity: 0; animation: hFadeUp .6s ease forwards .05s;
+    .hero-meta {
+      display: flex; align-items: center;
+      font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--hint); margin-bottom: 28px;
     }
-    .hero-kicker::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
-    .hero h1 {
+    .hero-meta span { padding: 0 16px; border-right: 1px solid var(--border); }
+    .hero-meta span:first-child { padding-left: 0; }
+    .hero-meta span:last-child { border-right: none; }
+    .hero-name {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(56px, 8vw, 100px);
-      font-weight: 400; line-height: .98;
-      letter-spacing: -.035em; color: var(--text);
-      max-width: none; margin: 0 0 20px;
-      opacity: 0; animation: hFadeUp .75s ease forwards .18s;
+      font-weight: 400; letter-spacing: -.05em; line-height: .86;
+      white-space: nowrap;
     }
-    .hero h1 em { font-style: italic; color: var(--gold); }
-    .hero-rule { display: none; }
-    .hero-sub {
-      font-size: 16px; color: var(--muted); line-height: 1.75;
-      max-width: 500px; margin: 0;
-      opacity: 0; animation: hFadeUp .75s ease forwards .44s;
+    .hero-name .n1 { display: block; font-size: clamp(64px, 12vw, 156px); color: var(--text); }
+    .hero-name .n2 { display: block; font-size: clamp(64px, 12vw, 156px); font-style: italic; color: var(--gold); margin-left: clamp(24px, 5vw, 72px); }
+    .hero-bottom {
+      padding-bottom: 56px; margin-top: 32px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
     }
-    .hero-ctas {
-      display: flex; gap: 12px; margin-top: 40px;
-      flex-wrap: wrap; justify-content: flex-start;
-      opacity: 0; animation: hFadeUp .75s ease forwards .58s;
+    .hero-sub { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 360px; }
+    .hero-ctas { display: flex; gap: 10px; flex-shrink: 0; }
+    .hero-vlabel {
+      border-left: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
     }
-    @keyframes hFadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .hero-vlabel span {
+      writing-mode: vertical-lr; transform: rotate(180deg);
+      font-size: 9px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--hint); white-space: nowrap;
+    }
+    .hero-arch {
+      position: absolute; left: 0; right: 0; bottom: -2px;
+      width: 100%; pointer-events: none; z-index: 0;
+    }
+    .hero-marks {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 0;
+      width: 100%; height: 100%;
     }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
     .about-left h2 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; letter-spacing: -.015em; color: var(--text); line-height: 1.15; margin-bottom: 18px; }
@@ -203,7 +212,10 @@
     .hidden-link:hover { opacity: 1; background: var(--gold); transform: scale(1.4); }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
-      .hero { padding: 64px 0 52px; }
+      .hero { grid-template-columns: 1fr 40px; min-height: 400px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; padding-bottom: 36px; gap: 20px; }
+      .hero-meta span { padding: 0 10px; }
+      .hero-name .n2 { margin-left: clamp(16px, 3vw, 32px); }
       .about-grid { grid-template-columns: 1fr; gap: 36px; }
       .notion-feature { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
       .design-grid { grid-template-columns: 1fr 1fr; }
@@ -219,7 +231,16 @@
 <header>
   <div class="wrap">
     <nav class="topbar">
-      <a class="logo" href="#">André <em>Aguiar</em></a>
+      <a class="logo" href="#">
+          <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 2 A16 16 0 1 1 5 29" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round"/>
+            <text x="18" y="24" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="16" fill="var(--gold)">A</text>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-top">André</span>
+            <span class="logo-bottom">Aguiar</span>
+          </div>
+        </a>
       <div class="nav">
         <a lang="pt" href="#sobre">Sobre</a>
         <a lang="en" href="#sobre">About</a>
@@ -244,61 +265,45 @@
 <main>
 <div class="wrap">
   <section class="hero">
-    <svg class="hero-bg" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
-      <g opacity=".13" stroke="var(--gold)" stroke-width=".8">
-        <ellipse cx="480" cy="-40" rx="160" ry="100"/>
-        <ellipse cx="480" cy="-40" rx="240" ry="160"/>
-        <ellipse cx="480" cy="-40" rx="340" ry="230"/>
-        <ellipse cx="480" cy="-40" rx="460" ry="310"/>
-        <ellipse cx="480" cy="-40" rx="600" ry="400"/>
-      </g>
-      <line x1="480" y1="0" x2="480" y2="420" stroke="var(--gold)" stroke-width=".5" opacity=".07"/>
-      <line x1="0" y1="210" x2="960" y2="210" stroke="var(--gold)" stroke-width=".5" opacity=".07"/>
-      <g fill="var(--gold)" opacity=".25">
-        <circle cx="480" cy="-40" r="2.5"/>
-        <circle cx="320" cy="60"  r="1.8"/>
-        <circle cx="640" cy="60"  r="1.8"/>
-        <circle cx="200" cy="170" r="1.5"/>
-        <circle cx="760" cy="170" r="1.5"/>
-        <circle cx="110" cy="300" r="1.3"/>
-        <circle cx="850" cy="300" r="1.3"/>
-      </g>
-      <g stroke="var(--gold)" stroke-width=".5" opacity=".09">
-        <line x1="480" y1="-40" x2="320" y2="60"/>
-        <line x1="480" y1="-40" x2="640" y2="60"/>
-        <line x1="480" y1="-40" x2="200" y2="170"/>
-        <line x1="480" y1="-40" x2="760" y2="170"/>
-        <line x1="480" y1="-40" x2="110" y2="300"/>
-        <line x1="480" y1="-40" x2="850" y2="300"/>
-        <line x1="480" y1="-40" x2="40"  y2="420"/>
-        <line x1="480" y1="-40" x2="920" y2="420"/>
-      </g>
-      <g stroke="var(--gold)" stroke-width=".5" opacity=".07">
-        <line x1="320" y1="60"  x2="640" y2="60"/>
-        <line x1="200" y1="170" x2="760" y2="170"/>
-        <line x1="110" y1="300" x2="850" y2="300"/>
-      </g>
-      <g stroke="var(--gold)" stroke-width=".7" opacity=".12">
-        <path d="M0 40 L0 0 L40 0"/>
-        <path d="M960 40 L960 0 L920 0"/>
-        <path d="M0 380 L0 420 L40 420"/>
-        <path d="M960 380 L960 420 L920 420"/>
-      </g>
+    <!-- Bauhaus precision marks -->
+    <svg class="hero-marks" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <path d="M0 32 L0 52 M0 32 L20 32" stroke="var(--gold)" stroke-width="1" opacity=".35"/>
+      <line x1="0" y1="112" x2="340" y2="112" stroke="var(--gold)" stroke-width=".5" opacity=".18"/>
+      <line x1="0" y1="0" x2="0" y2="520" stroke="var(--gold)" stroke-width=".4" opacity=".07"/>
     </svg>
-    <div class="hero-content">
-      <p class="hero-kicker">andreaguiar.org</p>
-      <h1>
-        <span lang="pt">Projetista FTTH.<br><em>Criador</em> de coisas úteis.</span>
-        <span lang="en">FTTH Designer.<br><em>Builder</em> of useful things.</span>
-      </h1>
-      <div class="hero-rule"></div>
-      <p class="hero-sub" lang="pt">Projeto redes de fibra ótica. Nos tempos livres crio templates Notion, experimentos de design e ferramentas para decisões do dia a dia.</p>
-      <p class="hero-sub" lang="en">I design fibre optic networks. In my spare time I build Notion templates, design experiments and tools for everyday decisions.</p>
-      <div class="hero-ctas">
-        <a class="btn-solid" href="cv.html"><span lang="pt">Ver CV</span><span lang="en">View CV</span></a>
-        <a class="btn-outline" href="#sobre"><span lang="pt">Saber mais →</span><span lang="en">Learn more →</span></a>
+
+    <div class="hero-main">
+      <div>
+        <div class="hero-meta">
+          <span lang="pt">Projetista FTTH</span>
+          <span lang="en">FTTH Designer</span>
+          <span>Designer</span>
+          <span>Madeira · PT</span>
+        </div>
+        <div class="hero-name">
+          <span class="n1">André</span>
+          <span class="n2">Aguiar</span>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-sub" lang="pt">Projeto redes de fibra ótica. Nos tempos livres crio templates Notion, experimentos de design e ferramentas para decisões do dia a dia.</p>
+        <p class="hero-sub" lang="en">I design fibre optic networks. In my spare time I build Notion templates, design experiments and tools for everyday decisions.</p>
+        <div class="hero-ctas">
+          <a class="btn-solid" href="cv.html"><span lang="pt">Ver CV</span><span lang="en">View CV</span></a>
+          <a class="btn-outline" href="#sobre"><span lang="pt">Saber mais →</span><span lang="en">Learn more →</span></a>
+        </div>
       </div>
     </div>
+
+    <div class="hero-vlabel"><span>andreaguiar.org · 2025</span></div>
+
+    <!-- Niemeyer arch -->
+    <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M -40 120 Q 480 -20 1000 120" stroke="var(--gold)" stroke-width="1.5" opacity=".35"/>
+      <path d="M 60 120 Q 480 20 900 120" stroke="var(--gold)" stroke-width=".8" opacity=".15"/>
+      <line x1="480" y1="0" x2="480" y2="120" stroke="var(--gold)" stroke-width=".5" opacity=".12"/>
+      <circle cx="480" cy="1" r="2.5" fill="var(--gold)" opacity=".4"/>
+    </svg>
   </section>
   <section class="sec" id="sobre">
     <p class="sec-label" lang="pt">sobre mim</p>

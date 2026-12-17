@@ -49,7 +49,7 @@ body{
 }
 
 /* ── HERO container + NAV ── */
-.hero{background:var(--c-bg);padding:0;border-bottom:1px solid var(--c-border)}
+.hero{background:var(--c-bg);padding:0;border-top:2px solid var(--c-accent);border-bottom:1px solid var(--c-border)}
 .hero-nav{
   max-width:960px;margin:0 auto;
   display:flex;justify-content:space-between;align-items:center;

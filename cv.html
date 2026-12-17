@@ -25,14 +25,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg:#f4efe6;--surface:#ece6d8;--surface2:#e2dace;
-      --border:#d6cfc2;--border2:#c5bdb0;
-      --text:#1c2238;--muted:#5c6070;--hint:#9ca2b2;--gold:#b8912a;
+      --bg:#EFE7DA;--surface:#E6DDD0;--surface2:#DDD4C5;
+      --border:#C8BEA8;--border2:#B8AC94;
+      --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
     }
     [data-theme="dark"] {
-      --bg:#131210;--surface:#1b1916;--surface2:#23211d;
-      --border:#2c2924;--border2:#3b3730;
-      --text:#f0e9d8;--muted:#98908a;--hint:#585450;--gold:#d4a83a;
+      --bg:#1A4D35;--surface:#163D2A;--surface2:#1A4A32;
+      --border:#245438;--border2:#2E6342;
+      --text:#EFE7DA;--muted:#8ABAA0;--hint:#507A65;--gold:#E86820;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -60,9 +60,9 @@
       @page{size:A4 portrait;margin:2cm 2.5cm}
       /* força tema claro para impressão */
       body,[data-theme],[data-theme="dark"]{
-        --bg:#ffffff;--surface:#f5f2eb;--surface2:#ece6d8;
-        --border:#d6cfc2;--border2:#c5bdb0;
-        --text:#1c2238;--muted:#5c6070;--hint:#9ca2b2;--gold:#b8912a;
+        --bg:#ffffff;--surface:#f5f2eb;--surface2:#E6DDD0;
+        --border:#C8BEA8;--border2:#B8AC94;
+        --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
       }
       body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       header,.cv-ftr,.print-btn{display:none!important}
@@ -138,11 +138,11 @@
 
       /* sempre tema claro — override dark vars */
       :root,html,body,[data-theme],[data-theme="dark"]{
-        --bg:#ffffff;--surface:#f5f2eb;--surface2:#ece6d8;
-        --border:#d0c8bc;--border2:#bfb8ac;
-        --text:#1c2238;--muted:#4a5060;--hint:#8090a8;--gold:#b8912a;
+        --bg:#ffffff;--surface:#f5f2eb;--surface2:#E6DDD0;
+        --border:#C8BEA8;--border2:#B8AC94;
+        --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
       }
-      html,body{background:#fff!important;color:#1c2238!important}
+      html,body{background:#fff!important;color:#1A4D35!important}
       body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
       /* oculta UI */

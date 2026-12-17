@@ -63,6 +63,15 @@ header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;b
 .hero-sub{font-size:14px;color:var(--muted);line-height:1.75;max-width:360px;margin:0}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;flex-shrink:0}
 .hero-arch{position:absolute;left:0;right:0;bottom:-2px;width:100%;pointer-events:none;z-index:0}
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr 36px;min-height:360px}
+  .hero-content{padding-top:40px}
+  .hero-bottom{flex-direction:column;align-items:flex-start;padding-bottom:40px;gap:16px}
+  .hero-sub{max-width:none}
+  .ctas{flex-wrap:wrap}
+  .kicker span{padding:0 10px;font-size:9px}
+  .hero h1{font-size:clamp(36px,10vw,64px)}
+}
 .btn-solid,.btn-outline{display:inline-flex;align-items:center;gap:6px;font:500 13px "Instrument Sans",system-ui,sans-serif;padding:10px 20px;min-height:40px;border-radius:4px;text-decoration:none;cursor:pointer;transition:opacity .2s,border-color .2s,color .2s}
 .btn-solid{border:1px solid var(--text);background:var(--text);color:var(--bg)}
 .btn-solid:hover{opacity:.82}
@@ -383,8 +392,6 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
     <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <path d="M -40 120 Q 480 -20 1000 120" stroke="var(--gold)" stroke-width="1.5" opacity=".35"/>
       <path d="M 60 120 Q 480 20 900 120" stroke="var(--gold)" stroke-width=".8" opacity=".15"/>
-      <line x1="480" y1="0" x2="480" y2="120" stroke="var(--gold)" stroke-width=".5" opacity=".12"/>
-      <circle cx="480" cy="1" r="2.5" fill="var(--gold)" opacity=".4"/>
     </svg>
   </section>
   <section class="sec">

@@ -83,7 +83,7 @@
     .hero {
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
-      display: grid; grid-template-columns: 1fr 56px;
+      display: block;
       min-height: 520px;
     }
     .hero-main {
@@ -104,16 +104,6 @@
     }
     .hero-sub { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 360px; }
     .hero-ctas { display: flex; gap: 10px; flex-shrink: 0; }
-    .hero-vlabel {
-      border-left: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      position: relative; z-index: 1;
-    }
-    .hero-vlabel span {
-      writing-mode: vertical-lr; transform: rotate(180deg);
-      font-size: 9px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
-      color: var(--hint); white-space: nowrap;
-    }
     .hero-arch {
       position: absolute; left: 0; right: 0; bottom: -2px;
       width: 100%; pointer-events: none; z-index: 0;
@@ -204,7 +194,7 @@
     .hidden-link:hover { opacity: 1; background: var(--gold); transform: scale(1.4); }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
-      .hero { grid-template-columns: 1fr 36px; min-height: 380px; }
+      .hero { min-height: 380px; }
       .hero-bottom { flex-direction: column; align-items: flex-start; padding-bottom: 36px; gap: 20px; }
       .hero-name .n2 { margin-left: clamp(16px, 3vw, 32px); }
       .about-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -280,7 +270,6 @@
       </div>
     </div>
 
-    <div class="hero-vlabel"><span>andreaguiar.org · 2025</span></div>
 
     <!-- Niemeyer arch -->
     <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">

@@ -45,16 +45,19 @@
     a { color: inherit; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 32px; }
     header {
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      background: var(--bg); transition: background .3s;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 100; width: calc(100% - 48px); max-width: 920px;
     }
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 17px 0; }
-    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-    .logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
-    .logo-text { display: flex; flex-direction: column; }
-    .logo-top { font-size: 9px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); line-height: 1; }
-    .logo-bottom { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; color: var(--gold); letter-spacing: -.03em; line-height: 1.1; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 11px 20px;
+      background: rgba(239,231,218,.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(200,190,168,.5); border-radius: 12px;
+    }
+    [data-theme="dark"] .topbar {
+      background: rgba(21,37,20,.92); border-color: rgba(35,62,32,.8);
+    }
     .nav { display: flex; align-items: center; gap: 20px; }
     .nav a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
     .nav a:hover { color: var(--text); }
@@ -87,7 +90,7 @@
       min-height: 520px;
     }
     .hero-main {
-      padding: 52px 0 0 0;
+      padding: 108px 0 0 0;
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative; z-index: 1;
     }
@@ -194,7 +197,10 @@
     .hidden-link:hover { opacity: 1; background: var(--gold); transform: scale(1.4); }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
+      header { top: 12px; width: calc(100% - 32px); }
+      .topbar { padding: 10px 16px; border-radius: 10px; }
       .hero { min-height: 380px; }
+      .hero-main { padding-top: 88px; }
       .hero-bottom { flex-direction: column; align-items: flex-start; padding-bottom: 36px; gap: 20px; }
       .hero-name .n2 { margin-left: clamp(16px, 3vw, 32px); }
       .about-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -210,18 +216,7 @@
 </head>
 <body>
 <header>
-  <div class="wrap">
     <nav class="topbar">
-      <a class="logo" href="#">
-          <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M18 2 A16 16 0 1 1 5 29" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round"/>
-            <text x="18" y="24" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="16" fill="var(--gold)">A</text>
-          </svg>
-          <div class="logo-text">
-            <span class="logo-top">André</span>
-            <span class="logo-bottom">Aguiar</span>
-          </div>
-        </a>
       <div class="nav">
         <a lang="pt" href="#sobre">Sobre</a>
         <a lang="en" href="#sobre">About</a>
@@ -240,7 +235,6 @@
         </button>
       </div>
     </nav>
-  </div>
 </header>
 
 <main>

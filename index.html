@@ -61,6 +61,7 @@
     .nav { display: flex; align-items: center; gap: 20px; }
     .nav a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
     .nav a:hover { color: var(--text); }
+    .nav-controls { display: flex; align-items: center; gap: 10px; }
     .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
     .lang-btn { font-size: 12px; font-weight: 500; padding: 7px 13px; background: transparent; border: none; cursor: pointer; color: var(--muted); font-family: 'Instrument Sans', sans-serif; letter-spacing: .04em; transition: background .15s, color .15s; }
     .lang-btn.active { background: var(--text); color: var(--bg); }
@@ -207,7 +208,6 @@
       .notion-feature { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
       .design-grid { grid-template-columns: 1fr 1fr; }
       .nav a { display: none; }
-      .lang-toggle, .theme-btn { display: flex; }
     }
     @media (max-width: 480px) {
       .design-grid { grid-template-columns: 1fr; }
@@ -225,6 +225,8 @@
         <a lang="pt" href="#ferramentas">Ferramentas</a>
         <a lang="en" href="#ferramentas">Tools</a>
         <a href="cv.html">CV</a>
+      </div>
+      <div class="nav-controls">
         <div class="lang-toggle">
           <button class="lang-btn active" id="btnPT">PT</button>
           <button class="lang-btn" id="btnEN">EN</button>

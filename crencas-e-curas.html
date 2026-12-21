@@ -49,8 +49,11 @@ h2 em,h1 em,.logo em{font-style:italic;color:var(--gold)}
 .sec p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:14px;max-width:68ch}
 .sec p strong{color:var(--text);font-weight:500}
 /* header */
-header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:var(--bg);transition:background .3s}
+header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:light-dark(rgba(239,231,218,.88),rgba(21,37,20,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0}
+.logo-area{display:flex;align-items:center;gap:14px}
+.back-link{font-size:13px;font-weight:500;color:var(--hint);text-decoration:none;letter-spacing:.02em;transition:color .2s;display:flex;align-items:center;gap:5px;padding-right:14px;border-right:1px solid var(--border)}
+.back-link:hover{color:var(--muted)}
 .logo{font-family:"Instrument Serif",Georgia,serif;font-size:19px;text-decoration:none;letter-spacing:-.015em}
 .right{display:flex;align-items:center;gap:20px}
 .nav{display:flex;align-items:center;gap:20px}
@@ -61,15 +64,14 @@ header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;b
 .theme-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* hero */
-.hero{padding:0;border-bottom:1px solid var(--border);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 56px;min-height:420px}
-.hero-bg{display:none}
-.hero-content{position:relative;z-index:1;padding:52px 0 0 0;display:flex;flex-direction:column;justify-content:space-between}
-.hero-vlabel{border-left:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-.hero-vlabel span{writing-mode:vertical-lr;transform:rotate(180deg);font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--hint);white-space:nowrap}
+.hero{padding:0;border-bottom:1px solid var(--border);position:relative;overflow:hidden;min-height:380px}
+.hero-bg,.hero-vlabel{display:none}
+.hero-content{position:relative;z-index:1;padding:88px 0 0 0;display:flex;flex-direction:column;justify-content:space-between}
 .kicker{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--hint);margin-bottom:28px;display:flex;align-items:center;gap:0}
 .kicker span{padding:0 16px;border-right:1px solid var(--border)}
 .kicker span:first-child{padding-left:0}
 .kicker span:last-child{border-right:none}
+.hero .kicker{display:none}
 .hero h1{font-size:clamp(44px,7vw,88px);line-height:.9;letter-spacing:-.04em;max-width:none;margin:0 0 20px;font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 .rule{display:none}
 .hero-bottom{padding-bottom:52px;margin-top:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
@@ -77,8 +79,8 @@ header{border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;b
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;flex-shrink:0}
 .hero-arch{position:absolute;left:0;right:0;bottom:-2px;width:100%;pointer-events:none;z-index:0}
 @media(max-width:720px){
-  .hero{grid-template-columns:1fr 36px;min-height:360px}
-  .hero-content{padding-top:40px}
+  .hero{min-height:320px}
+  .hero-content{padding-top:76px}
   .hero-bottom{flex-direction:column;align-items:flex-start;padding-bottom:40px;gap:16px}
   .hero-sub{max-width:none}
   .ctas{flex-wrap:wrap}
@@ -368,7 +370,10 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
 <body>
 <header>
   <div class="wrap topbar">
-    <a class="logo" href="#inicio">Crenças &amp; <em>Curas</em></a>
+    <div class="logo-area">
+      <a class="back-link" href="https://andreaguiar.org" aria-label="Voltar ao site principal">← André Aguiar</a>
+      <a class="logo" href="#inicio">Crenças &amp; <em>Curas</em></a>
+    </div>
     <div class="right">
       <nav class="nav" aria-label="Páginas">
         <a href="#aprender">Aprender</a><a href="#oracoes">Orações</a><a href="#crencas">Crenças</a><a href="#mezinhas">Mezinhas</a><a href="#sobre">Sobre</a><a href="#fontes">Fontes</a>
@@ -377,7 +382,7 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
     </div>
   </div>
   <nav class="mnav" aria-label="Páginas">
-    <a href="#inicio">Início</a><a href="#aprender">Aprender</a><a href="#oracoes">Orações</a><a href="#crencas">Crenças</a><a href="#mezinhas">Mezinhas</a><a href="#sobre">Sobre</a><a href="#fontes">Fontes</a>
+    <a href="https://andreaguiar.org">← André Aguiar</a><a href="#inicio">Início</a><a href="#aprender">Aprender</a><a href="#oracoes">Orações</a><a href="#crencas">Crenças</a><a href="#mezinhas">Mezinhas</a><a href="#sobre">Sobre</a><a href="#fontes">Fontes</a>
   </nav>
 </header>
 
@@ -401,7 +406,6 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
         </div>
       </div>
     </div>
-    <div class="hero-vlabel"><span>andreaguiar.org · 2025</span></div>
     <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <path d="M -40 120 Q 480 -20 1000 120" stroke="var(--gold)" stroke-width="1.5" opacity=".35"/>
       <path d="M 60 120 Q 480 20 900 120" stroke="var(--gold)" stroke-width=".8" opacity=".15"/>

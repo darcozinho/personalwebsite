@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solar RAM — Simulador fotovoltaico para a Madeira</title>
 <meta name="description" content="Calcula painéis, bateria e poupança real com as tarifas EEM 2026. Gratuito, sem registos.">
+<meta name="author" content="André Aguiar">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://andreaguiar.org/solar.html">
+<link rel="apple-touch-icon" href="favicon.png">
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="André Aguiar">
@@ -323,11 +327,11 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
         <div class="field-row">
           <span class="field-label" id="lbl-consumo">Consumo mensal</span>
           <div class="consumo-input-wrap">
-            <input type="number" id="consumo-num" min="50" max="2000" value="250" step="1">
+            <input type="number" id="consumo-num" min="50" max="2000" value="250" step="1" aria-labelledby="lbl-consumo">
             <span class="consumo-unit">kWh</span>
           </div>
         </div>
-        <input type="range" id="consumo" min="50" max="700" step="10" value="250">
+        <input type="range" id="consumo" min="50" max="700" step="10" value="250" aria-labelledby="lbl-consumo">
       </div>
 
       <div class="field">
@@ -342,7 +346,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
               <span class="field-label" id="lbl-fv">Fora de vazio</span>
               <span class="field-value" id="fv-v">60%</span>
             </div>
-            <input type="range" id="fora-vazio" min="20" max="80" step="5" value="60">
+            <input type="range" id="fora-vazio" min="20" max="80" step="5" value="60" aria-labelledby="lbl-fv">
           </div>
           <div class="bh-rates">
             <div class="bh-rate"><div class="bh-rate-lbl" id="lbl-rfv">Fora vazio</div><div class="bh-rate-val">0,1980 €/kWh</div></div>
@@ -364,7 +368,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
           <span class="field-label" id="lbl-np">Painéis</span>
           <span class="field-value" id="np-v">6</span>
         </div>
-        <input type="range" id="npaineis" min="1" max="20" step="1" value="6">
+        <input type="range" id="npaineis" min="1" max="20" step="1" value="6" aria-labelledby="lbl-np">
       </div>
 
       <div class="field">
@@ -372,7 +376,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
           <span class="field-label" id="lbl-wp">Potência/painel</span>
           <span class="field-value" id="wp-v">400 Wp</span>
         </div>
-        <input type="range" id="wp" min="250" max="800" step="5" value="400">
+        <input type="range" id="wp" min="250" max="800" step="5" value="400" aria-labelledby="lbl-wp">
       </div>
 
       <div class="field">
@@ -380,7 +384,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
           <span class="field-label" id="lbl-bat">Bateria</span>
           <span class="field-value" id="bat-v">10 kWh</span>
         </div>
-        <input type="range" id="bat" min="0" max="30" step="1" value="10">
+        <input type="range" id="bat" min="0" max="30" step="1" value="10" aria-labelledby="lbl-bat">
       </div>
 
       <div class="field">

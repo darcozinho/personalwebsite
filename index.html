@@ -2,7 +2,7 @@
 <html lang="pt" data-theme="dark" data-lang="pt">
 <head>
   <meta charset="UTF-8">
-  <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);})();</script>
+  <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>André Aguiar — Projetista FTTH &amp; Designer</title>
   <meta name="description" content="Projetista FTTH, designer e criador de ferramentas digitais na Ilha da Madeira. Ferramentas, templates Notion e artigos sobre tecnologia e vida digital.">
@@ -207,7 +207,6 @@
     }
     footer { border-top: 1px solid var(--border); padding: 30px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .f-left { display: flex; align-items: center; gap: 8px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4caf7d; }
     footer p { font-size: 12px; color: var(--hint); }
     footer a { color: var(--hint); text-decoration: none; transition: color .2s; }
     footer a:hover { color: var(--muted); }

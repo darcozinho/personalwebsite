@@ -109,6 +109,7 @@
     }
     .hero-main {
       padding: 108px 0 0 0;
+      min-height: 560px;
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative; z-index: 1;
     }
@@ -120,7 +121,7 @@
     .hero-name .n1 { display: block; font-size: clamp(64px, 12vw, 156px); color: var(--text); }
     .hero-name .n2 { display: block; font-size: clamp(64px, 12vw, 156px); font-style: italic; color: var(--gold); margin-left: clamp(24px, 5vw, 72px); }
     .hero-bottom {
-      padding-bottom: 80px; margin-top: 72px;
+      padding-bottom: 80px; margin-top: auto;
       display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
     }
     .hero-sub { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 360px; }
@@ -437,16 +438,6 @@
         <div class="t-foot"><span class="t-tag" lang="pt">crédito</span><span class="t-tag" lang="en">credit</span><span class="t-arrow">↗</span></div>
       </a>
 
-      <div class="t-card soon">
-        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4 1 4H5z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M17 11V7"/></svg></div>
-        <span class="t-soon" lang="pt">Em breve</span><span class="t-soon" lang="en">Coming soon</span>
-        <span class="t-num">05</span>
-        <h3 lang="pt">Carro elétrico vs gasolina</h3>
-        <h3 lang="en">Electric vs petrol car</h3>
-        <p lang="pt">Compara o custo total de propriedade entre veículo elétrico e combustão ao longo dos anos.</p>
-        <p lang="en">Compares the total cost of ownership between electric and combustion vehicles over the years.</p>
-        <div class="t-foot"><span class="t-tag" lang="pt">mobilidade</span><span class="t-tag" lang="en">mobility</span></div>
-      </div>
 
       <a class="t-card" href="leitor-tensao.html">
         <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
@@ -459,14 +450,15 @@
       </a>
 
       <div class="t-card soon">
-        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
-        <span class="t-soon" lang="pt">Em breve</span><span class="t-soon" lang="en">Coming soon</span>
-        <span class="t-num">08</span>
-        <h3 lang="pt">Termoacumulador vs esquentador</h3>
-        <h3 lang="en">Tank heater vs gas heater</h3>
-        <p lang="pt">Compara o custo de aquecer água ao longo dos anos e mostra quando o solar ou o bi-horário mudam a resposta.</p>
-        <p lang="en">Compares the cost of heating water over the years and shows when solar or off-peak tariffs change the answer.</p>
-        <div class="t-foot"><span class="t-tag" lang="pt">energia</span><span class="t-tag" lang="en">energy</span></div>
+        <div class="t-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--gold)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <span class="t-soon" lang="pt">Mais em breve</span><span class="t-soon" lang="en">More coming soon</span>
+        <h3 lang="pt">Mais ferramentas</h3>
+        <h3 lang="en">More tools</h3>
+        <p lang="pt">Novas calculadoras e simuladores em desenvolvimento. Volta em breve para descobrir o que aí vem.</p>
+        <p lang="en">New calculators and simulators in development. Check back soon to discover what's coming.</p>
+        <div class="t-foot"><span class="t-tag" lang="pt">em breve</span><span class="t-tag" lang="en">coming soon</span></div>
       </div>
 
     </div>

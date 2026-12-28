@@ -891,7 +891,15 @@ const R=[
 ["Tosse","",["Infusão de flores de alecrim."],"",0],
 ["Úlceras","",["Chá de erva-moura."],"A erva-moura é tóxica.",0],
 ["Varíola","bexigas",["Esfregar o corpo do doente com sumo de limão."],"",1],
-["Verrugas","",["Friccionar sal na verruga e atirá-lo ao fogo."],"",0]
+["Verrugas","",["Friccionar sal na verruga e atirá-lo ao fogo."],"",0],
+["Dores de cabeça","",["Chá de orégão;","Infusão de folhas de loureiro;","Compressa fria de vinagre na testa."],"",0],
+["Gases","flatulência",["Chá de erva-doce depois das refeições;","Chá de funcho;","Chá de hortelã-pimenta."],"",0],
+["Enjoos","náuseas",["Chá de erva-cidreira bem quente;","Chá de hortelã;","Uma colher de chá de sumo de limão."],"",0],
+["Hipertensão","tensão alta",["Alho mastigado em jejum, diariamente;","Chá de folhas de oliveira."],"A hipertensão exige acompanhamento médico. Estes remédios não substituem medicação.",1],
+["Ciática","dores lombares e da perna",["Friccionar com vinagre morno aquecido;","Banho bem quente de infusão de alecrim;","Rodelas de batata (semilha) no local mais dorido."],"",0],
+["Ressaca","",["Sumo de limão com água morna e açúcar em jejum;","Chá de erva-cidreira;","Caldo de galinha bem temperado."],"",0],
+["Urticária","comichão e manchas na pele",["Banho com infusão de folhas de malva;","Compressa de chá de erva-moura no local afetado."],"A erva-moura é tóxica. Não usar em crianças pequenas.",0],
+["Falta de apetite em crianças","",["Uma colher de mel silvestre dissolvida em água morna;","Chá de macela, levemente adoçado."],"",0]
 ];
 const O=[
 ["Mau-olhado ou quebranto","Fraqueza ou azar atribuídos a um mau olhar.",39],
@@ -977,7 +985,20 @@ const PL=[
 ["Eucalipto","Eucalyptus globulus","Chá das folhas e vapores para tosse, asma, bronquite e gripe.","O próprio livro avisa para não abusar do chá.",FO],
 ["Losna","Artemisia argentea","Planta endémica. Chá para males do útero, para fazer vir a menstruação e para o estômago.","Por fazer vir a menstruação, deve evitar-se na gravidez.",PS],
 ["Selvageira","Sideritis candicans","Planta endémica. Chá digestivo, muito usado no Porto Santo.","",PS],
-["Hissopo","Micromeria varia","Chá para acalmar, no Porto Santo.","",PS]
+["Hissopo","Micromeria varia","Chá para acalmar, no Porto Santo.","",PS],
+["Loureiro","Laurus novocanariensis","Planta endémica da Macaronésia, a mais citada nos estudos de etnobotânica da ilha. Chá das folhas para dores de cabeça, constipações e para fazer suar. O azeite de louro, extraído das bagas, era usado para reumatismo, feridas, males do fígado e má circulação. Também entra no perfume das curas do mau-olhado.",FO,""],
+["Lúcia-lima","Aloysia citrodora","Também chamada pessegueiro inglês. Chá das folhas para insónia, nervos, cólicas, febre e como diurético. Muito cultivada junto às casas da ilha pela folha muito perfumada.","",FO],
+["Poejo","Mentha pulegium","Chá para urinar melhor, infeções da bexiga, bronquite, gripe e como expetorante. Na Fajã da Ovelha, era também usado para tirar os frios e combater lombrigas.","O óleo essencial é tóxico. Não tomar na gravidez: pode provocar aborto.",FO],
+["Macela","Helichrysum melaleucum","Planta endémica da Madeira, chamada 'alfinetes-de-senhora' pelas flores amarelas em botão. Chá para o estômago, apetite, intestinos e como diurético. Lavagens para os olhos e para lavar o cabelo.","",FO],
+["Sabugueiro","Sambucus lanceolata","Planta endémica da Madeira. Infusão das flores e dos frutos para constipações; gargarejo da infusão para garganta, amígdalas e dores de dentes.","Os frutos crus contêm sambucina e podem causar mal-estar.",FO],
+["Orégão","Origanum vulgare","Chá para rouquidão, diabetes e doenças do coração. Também usado como condimento e digestivo depois das refeições.","",FO],
+["Malva","Malva sylvestris","Folhas e flores em infusão para inflamações internas; banhos de assento para inflamação e furúnculos. Também em emplastros para abcessos amadurecerem.","",FO],
+["Pitangueira","Eugenia uniflora","Introduzida das Américas. Chá das folhas para bronquite e para baixar o colesterol. Os frutos vermelhos são comestíveis.","",FO],
+["Limoeiro","Citrus limon","Chá das folhas para dormir e para a gripe. O sumo do limão para a garganta, como expetorante e para purificar o fígado em jejum.","",FO],
+["Amor-de-burro","Galium aparine","Chá para problemas renais, perda de proteína pela urina e para lavar chagas e pequenas feridas.","",FO],
+["Nogueira","Juglans regia","Infusão das folhas para purificar o sangue. Também se usava para tingir o cabelo escuro e tratar alguns problemas de pele.","As folhas em grande quantidade podem ser irritantes.",FO],
+["Erva-gigante","Gunnera tinctoria","Introduzida. Infusões em banhos para inflamações externas e erisipela. As folhas gigantes são uma das imagens características da ilha.","Planta invasora na Madeira. Não ingerir.",FO],
+["Quebra-panela","Hypericum glandulosum","Planta endémica da Madeira. Infusão das folhas como sedativo, tónico e soporífero, para acalmar e ajudar a adormecer.","Não confundir com hipericão (Hypericum perforatum), que tem interações medicamentosas graves.",FO]
 ];
 const pslug=s=>norm(s).replace(/[^a-z]+/g,"-");
 $("plants").innerHTML=PL.map(x=>`<article class="plant" id="pl-${pslug(x[0])}"><h3>${esc(x[0])}</h3><i>${esc(x[1])}</i><p>${esc(x[2])}</p>${x[3]?`<p class="warnp">${esc(x[3])}</p>`:""}<span class="psrc">${esc(x[4])}</span></article>`).join("");

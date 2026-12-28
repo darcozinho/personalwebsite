@@ -105,12 +105,9 @@
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
       display: block;
-      min-height: 600px;
     }
     .hero-main {
-      padding: 108px 0 0 0;
-      min-height: 560px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 120px 0 88px 0;
       position: relative; z-index: 1;
     }
     .hero-name {
@@ -120,12 +117,7 @@
     }
     .hero-name .n1 { display: block; font-size: clamp(64px, 12vw, 156px); color: var(--text); }
     .hero-name .n2 { display: block; font-size: clamp(64px, 12vw, 156px); font-style: italic; color: var(--gold); margin-left: clamp(24px, 5vw, 72px); }
-    .hero-bottom {
-      padding-bottom: 80px; margin-top: auto;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-    }
-    .hero-sub { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 360px; }
-    .hero-ctas { display: flex; gap: 10px; flex-shrink: 0; }
+    .hero-role { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--hint); margin-top: 32px; }
     .hero-arch {
       position: absolute; left: 0; right: 0; bottom: -2px;
       width: 100%; pointer-events: none; z-index: 0;
@@ -285,12 +277,11 @@
     </svg>
 
     <div class="hero-main">
-      <div>
-        <div class="hero-name">
-          <span class="n1">André</span>
-          <span class="n2">Aguiar</span>
-        </div>
+      <div class="hero-name">
+        <span class="n1">André</span>
+        <span class="n2">Aguiar</span>
       </div>
+      <p class="hero-role"><span lang="pt">Projetista FTTH &amp; Designer</span><span lang="en">FTTH Designer &amp; Creator</span></p>
     </div>
 
 

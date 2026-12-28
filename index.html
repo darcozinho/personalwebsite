@@ -97,10 +97,10 @@
       display: flex; align-items: center; gap: 12px;
     }
     .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    .btn-outline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 4px; border: 1px solid var(--border2); background: transparent; color: var(--muted); text-decoration: none; font-family: inherit; transition: border-color .2s, color .2s; }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .btn-solid { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 4px; border: 1px solid var(--text); background: var(--text); color: var(--bg); text-decoration: none; transition: opacity .2s; }
-    .btn-solid:hover { opacity: .82; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; padding: 15px 28px; border-radius: 0; border: none; background: var(--gold); color: var(--bg); text-decoration: none; transition: opacity .2s; }
+    .btn-solid:hover { opacity: .85; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; padding: 15px 0; color: var(--muted); text-decoration: none; border: none; background: none; border-bottom: 1px solid var(--border); transition: color .2s, border-color .2s; }
+    .btn-outline:hover { color: var(--gold); border-color: var(--gold); }
     .hero {
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
@@ -276,11 +276,11 @@
 <main>
 <div class="wrap">
   <section class="hero">
-    <!-- Bauhaus precision marks -->
+    <!-- Niemeyer dome — PCF-inspired circle, bottom-right -->
     <svg class="hero-marks" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-      <path d="M0 32 L0 52 M0 32 L20 32" stroke="var(--gold)" stroke-width="1" opacity=".35"/>
-      <line x1="0" y1="112" x2="340" y2="112" stroke="var(--gold)" stroke-width=".5" opacity=".18"/>
-      <line x1="0" y1="0" x2="0" y2="520" stroke="var(--gold)" stroke-width=".4" opacity=".07"/>
+      <circle cx="860" cy="560" r="360" stroke="var(--gold)" stroke-width="1.2" opacity=".28"/>
+      <circle cx="860" cy="560" r="275" stroke="var(--gold)" stroke-width=".6" opacity=".14"/>
+      <line x1="0" y1="112" x2="280" y2="112" stroke="var(--gold)" stroke-width=".5" opacity=".20"/>
     </svg>
 
     <div class="hero-main">
@@ -301,8 +301,8 @@
 
     <!-- Niemeyer arch -->
     <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M -40 120 Q 480 -20 1000 120" stroke="var(--gold)" stroke-width="1.5" opacity=".35"/>
-      <path d="M 60 120 Q 480 20 900 120" stroke="var(--gold)" stroke-width=".8" opacity=".15"/>
+      <path d="M -60 125 Q 480 -40 1020 125" stroke="var(--gold)" stroke-width="2" opacity=".5"/>
+      <path d="M 60 125 Q 480 10 900 125" stroke="var(--gold)" stroke-width=".8" opacity=".22"/>
     </svg>
   </section>
   <section class="sec" id="sobre">

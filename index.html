@@ -97,10 +97,10 @@
       display: flex; align-items: center; gap: 12px;
     }
     .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    .btn-solid { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; padding: 15px 28px; border-radius: 0; border: none; background: var(--gold); color: var(--bg); text-decoration: none; transition: opacity .2s; }
-    .btn-solid:hover { opacity: .85; }
-    .btn-outline { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; padding: 15px 0; color: var(--muted); text-decoration: none; border: none; background: none; border-bottom: 1px solid var(--border); transition: color .2s, border-color .2s; }
-    .btn-outline:hover { color: var(--gold); border-color: var(--gold); }
+    .btn-solid { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 14px 28px; border-radius: 100px; border: none; background: var(--gold); color: var(--bg); text-decoration: none; transition: opacity .2s, transform .2s; }
+    .btn-solid:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 13px 26px; border-radius: 100px; border: 1px solid var(--border2); background: transparent; color: var(--muted); text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
     .hero {
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;

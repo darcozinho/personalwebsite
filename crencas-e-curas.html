@@ -313,6 +313,7 @@ p,li{text-wrap:pretty}
 .ckcount.ok{color:var(--gold)}
 h1:focus{outline:none}
 .csrc{display:inline-block;margin-top:10px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.rsrc{font-size:11px;color:var(--gold);white-space:nowrap}
 td.p .csrc{display:block;margin-top:6px;font-family:"Instrument Sans",system-ui,sans-serif}
 .plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .plant{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column}
@@ -590,7 +591,7 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
     <div class="wrap hero-content">
       <p class="kicker">Receitas medicinais caseiras</p>
       <h1>Chás e <em>mezinhas</em> de A a V.</h1>
-      <p class="hero-sub">Recolhidos nos arquivos da Região: Fernando de Aguiar, Visconde do Porto da Cruz, Almanaque PEF, Elucidário Madeirense e estudos etnobotânicos do Parque Natural.</p>
+      <p class="hero-sub">Recolhidos por Cátia Olim em autores madeirenses, no Elucidário Madeirense e em entrevistas feitas na freguesia da Ilha, em Santana, e na Fajã da Ovelha.</p>
     </div>
   </section>
   <section class="sec">
@@ -616,7 +617,7 @@ a.t-card:hover .t-arrow{transform:translate(3px,-3px);color:var(--gold)}
       <p class="sec-label">as plantas das mezinhas</p>
       <div class="grid2" style="margin-bottom:24px">
         <h2>Que planta é, ao certo, a <em>alfavaca</em>?</h2>
-        <p style="margin:0">Os nomes populares enganam: na Madeira, a alfavaca não é o manjericão. Os nomes científicos vêm de recolhas feitas junto da população da Fajã da Ovelha e de Porto Santo. Os avisos juntam o que dizem esses livros e a literatura médica.</p>
+        <p style="margin:0">Os nomes populares enganam: na Madeira, a alfavaca não é o manjericão. Os nomes científicos vêm de recolhas feitas junto da população da Ilha (Santana), da Fajã da Ovelha e do Porto Santo. Os avisos juntam o que dizem esses livros e a literatura médica.</p>
       </div>
       <div class="plants" id="plants"></div>
     </div>
@@ -819,11 +820,12 @@ const C=[
 ["Bruxas","O homem que encontra uma feiticeira, para não a carregar às costas, diz: \"Tosca, marrosca, cruzes na testa, freio na boca, livrai-me esta casa e esta comarca toda.\"",""],
 ["Bruxas","Uma versão mais longa pede: \"Guarde Deus a minha casa de bruxas e feiticeiras e dessa comarca toda.\"",""]
 ];
+const RS={I:"Ilha, Santana",S:"Sandro Sousa, 2023"};
 const R=[
 ["Abcessos","",["Cataplasmas de linhaça, sésamo, banana ou cenoura, para o abcesso amadurecer."],"",0,"E"],
 ["Panarício","infeção à volta da unha",["Rebentos de carvalho pisados."],"",0,"E"],
-["Sangue do nariz","",["Uma pitada de sal fino na narina;", "Lavar com água fria ou com água e vinagre;", "Levantar o braço do lado que sangra, com o dedo indicador esticado."],"",0,"E"],
-["Ténia","bicha solitária",["Sementes de abóbora, de preferência abóbora-de-machado;", "Cozimento da casca da raiz da romeira."],"A casca da raiz da romeira é tóxica.",0,"E"],
+["Sangue do nariz","",["Uma pitada de sal fino na narina;","Lavar com água fria ou com água e vinagre;","Levantar o braço do lado que sangra, com o dedo indicador esticado."],"",0,"E"],
+["Ténia","bicha solitária",["Sementes de abóbora, de preferência abóbora-de-machado;","Cozimento da casca da raiz da romeira."],"A casca da raiz da romeira é tóxica.",0,"E"],
 ["Albuminúria","perda de proteína pela urina",["Chá de amor-de-burro."],"",1],
 ["Amenorreia","",["Botões de arruda."],"A arruda é tóxica e pode provocar aborto.",0],
 ["Amigdalite","",["Gargarejar com a água onde se ferveu sabugueiro."],"",0],
@@ -831,20 +833,18 @@ const R=[
 ["Apetite","",["Tomar um pequeno cálice de aguardente de cana em jejum;","Chá de macela;","Chá de alecrim pela manhã e pelo dia."],"",0],
 ["Apoplexia","extravasão de sangue num órgão",["Chá de rosa mosqueta;","Perfume de louro, losna, arruda, rosmaninho, murta, alecrim e outras ervas aromáticas num prato de barro com brasas, posto debaixo das roupas do doente, à noite, para que transpire."],"",1],
 ["Ar","mal súbito de causa desconhecida, hoje muitas vezes um AVC. Num AVC, ligue logo 112",["Usar um anel de aço."],"",1],
-["Asma","",["Chá das folhas de grama;","Cozimento de funcho, hortelã-pimenta e um pouco de excremento de pombo, com açúcar;","Caldo de lesmas."],"Excremento de pombo e lesmas podem transmitir infeções.",0],
-["Ansiedade","agitação e angústia",["Chá de erva-cidreira;","Chá de tília;","Chá de folhas de pessegueiro inglês (lúcia-lima);","Água destilada de alface."],"",0],
-["Asma","",["Vapores de eucalipto;","Chá de hissopo."],"A asma exige acompanhamento médico. Não substituir a medicação.",1],
+["Asma","",["Chá das folhas de grama;","Cozimento de funcho, hortelã-pimenta e um pouco de excremento de pombo, com açúcar;","Caldo de lesmas;",["Chá de hissopo;","S"],["Sumo de folhas e caules de agrião com açúcar, coado.","I"]],"Excremento de pombo e lesmas podem transmitir infeções.",0],
 ["Azia","",["Uma colher de sopa rasa de açúcar de cana;","Comer peros, batata-doce, laranjas ou talos de couve."],"",0],
-["Bexiga","",["Chá de pés de cereja;","Chá de raízes de morango;","Cozer barbas de milho;","Comer agrião cru ou raízes de aipo;","Infusão das flores e das folhas de artemija."],"",0],
-["Bronquites","",["Mel de abelha;","Chá de folhas de pitangueira;","Infusão bem quente de folhas de eucalipto;","Leite bem quente com aguardente de cana e mel silvestre."],"",0],
+["Bexiga","",["Chá de pés de cereja;","Chá de raízes de morango;","Cozer barbas de milho;","Comer agrião cru ou raízes de aipo;","Comer pimpinelas cozidas;","Infusão das flores e das folhas de artemija."],"",0],
+["Bronquites","",["Mel de abelha;","Chá de folhas de pitangueira;","Infusão bem quente de folhas de eucalipto;","Leite bem quente com umas colheres de aguardente de cana e mel silvestre."],"",0],
+["Calmante","",["Água de alface."],"",0],
 ["Calos","",["Amarrar durante quatro noites uma folha de ensaião sobre o calo; depois lavar com água muito quente e tirá-lo com a unha."],"",0],
-["Calvície","",["Chá de artemija ou de macela para lavar o cabelo;","Água em que se cozeram cebolas, bebida em jejum."],"",0],
+["Calvície","",["Chá de artemija ou de macela para lavar o cabelo;","Água em que se cozeram cebolas, bebida em jejum durante muito tempo."],"",0],
 ["Chagas","",["Lavar com chá de amor-de-burro."],"",0],
-["Ciática","dores lombares e da perna",["Friccionar com vinagre morno aquecido;","Banho bem quente de infusão de alecrim;","Rodelas de batata (semilha) no local mais dorido."],"",0],
 ["Cobro","eczemas",["Farinha torrada misturada com óleo de forja."],"",0],
-["Colesterol","",["Chá de pitanga;","Alho mastigado em jejum;","Chá de folhas de boldo."],"O boldo não deve ser tomado em excesso nem na gravidez.",0],
+["Colesterol","",["Chá de pitanga;",["Chá de uma a três folhas de hortelã-de-cabra;","I"],["Chá de orégãos.","S"]],"",1],
 ["Cólicas","",["Chá de romã;","Chá de macela;","Uma chávena de chá de cascas de pepino."],"",0],
-["Constipação","",["Chá de ervas com aguardente, tomado quente;","Chá de limão;","Vapores de água a ferver com folhas de eucalipto;","Chá de sabugueiro com mel."],"",0],
+["Constipações","",["Chá de ervas com aguardente, tomado quente;","Chá de limão;","Inspirar o vapor de água a ferver com folhas de eucalipto, seguido de forte resguardo;",["Chá de dois ou três raminhos de segurelha;","I"],["Chá de folhas de loureiro.","S"]],"",0],
 ["Contusão","",["Friccionar com azeite e vinagre em partes iguais;","Friccionar com vinagre e sal."],"",0],
 ["Coração","",["Chá de flores de laranjeira;","Chá de oliveira;","Infusão de folhas de pessegueiro inglês (lúcia-lima);","Alho mastigado em jejum."],"",1],
 ["Dentes","",["Bochechos com chá de arruda ou de sabugueiro;","Bochechos de vinagre, aguardente e sal."],"A arruda é tóxica.",0],
@@ -852,30 +852,25 @@ const R=[
 ["Diabetes","",["Chá de folhas de eucalipto;","Chá de orégãos."],"",1],
 ["Diarreia","",["Chá de canela branca;","Chá de silvado."],"",0],
 ["Digestão","",["Comer os talos subterrâneos da cenoura-da-rocha;","Chá de anis."],"",0],
-["Disenteria","infeção do intestino grosso, com dores, muco e sangue",["Irrigações internas com infusão de alfavaca;","Infusão de casca de canela;","Doce de uveira;","Chá de casca de romã, de erva-cidreira, de folhas de araçá roxo ou de alfavaca-de-cobra."],"",1],
+["Disenteria","infeção do intestino grosso, com dores, muco e sangue",["Irrigações internas com infusão de alfavaca;","Infusão de casca de canela;","Doce de uveira;","Chá de casca de romã, de erva-cidreira, de folhas de araçá roxo, de folhas de pereira ou de alfavaca-de-cobra."],"",1],
 ["Dispneia","",["Chá de laranjeira;","Chá de hortelã-pimenta."],"",0],
 ["Diuréticos","",["Chá de pessegueiro inglês;","Chá da flor da artemija (alfinetes-de-senhora);","Chá de barba de milho;","Acelgas, agrião, aipo, alcachofras e alho."],"",0],
-["Dores de cabeça","",["Chá de orégão;","Infusão de folhas de loureiro;","Compressa fria de vinagre na testa."],"",0],
-["Dores menstruais","cólicas menstruais",["Chá de folhas de arruda;","Infusão de losna;","Chá forte de funcho com aguardente;","Compressa quente na barriga."],"A arruda é tóxica e pode provocar aborto. A losna deve evitar-se na gravidez.",0],
+["Dores menstruais","",["Chá de folhas de arruda;","Infusão de losna;",["Chá de alecrim com alfazema;","I"],["Chá de hortelã-pimenta.","I"]],"A arruda é tóxica e pode provocar aborto.",0],
 ["Eczemas","",["Lavar com infusão de urtigas-vivas;","Aplicar o líquido amarelo da cidronha."],"",0],
-["Enjoos","náuseas",["Chá de erva-cidreira bem quente;","Chá de hortelã;","Uma colher de chá de sumo de limão."],"",0],
 ["Entorses","",["Massagens feitas pelas \"mulheres de virtude\" ou bruxas."],"",0],
 ["Epilepsia","ataques",["Meio cálice de vinho Madeira em jejum, com infusão de esterco seco de cão."],"Esterco de cão transmite infeções. A epilepsia exige médico.",1],
 ["Erisipela","",["Lavagens com chá de urtigas-vivas ou de erva-gigante."],"",0],
 ["Estômago","",["Chá de erva-cidreira;","Chá de botões de macela depois das refeições;","Chá de camomila;","Chá de erva-doce depois das refeições;","Pera-abacate esmagada;","Sumo de laranja ou de limão."],"",0],
 ["Expectorantes","",["Chá de limão;","Xarope de nabo: nabos às rodelas cobertos de açúcar, a calda toma-se às colheres de chá."],"",0],
-["Falta de apetite em crianças","",["Uma colher de mel silvestre dissolvida em água morna;","Chá de macela, levemente adoçado."],"",0],
 ["Febre","",["Chá de tília."],"",0],
 ["Feridas","",["Pomada de pepino."],"",0],
 ["Feridas nas canelas","",["Perna estendida e aplicações de papa de abóbora amarela."],"",0],
 ["Fígado","",["Um copo de água morna com sumo de limão, em jejum, durante um mês;","Chá de boldo."],"",0],
 ["Furúnculos","pelo encravado",["Mel extraído do figo;","Folhas de bonina pisadas sobre o inchaço;","Se for pequeno, cobrir com uma passa de uva ou um figo."],"",0],
-["Garganta","dores e inflamação",["Gargarejar água do mar morna;","Gargarejar vinagre ou sumo de limão com sal dissolvido;","Bochechos com chá de sabugueiro;","Mel puro engolido devagar."],"",0],
-["Gases","flatulência",["Chá de erva-doce depois das refeições;","Chá de funcho;","Chá de hortelã-pimenta."],"",0],
+["Garganta","",["Gargarejar água do mar morna;","Gargarejar uma colher de vinagre ou sumo de limão com uma de sal dissolvido;",["Gargarejar chá de flores ou de folhas de sabugueiro;","S"],["Limão às rodelas com açúcar.","I"]],"",0],
 ["Golpes","",["Uma teia de aranha estanca o sangue;","Azeite de loureiro sobre o golpe estanca o sangue."],"Teias de aranha podem infetar a ferida.",0],
 ["Gripe","",["Chá de eucalipto;","Chá de segurelha;","Ferver um litro de água com um limão, três grelos de loureiro e de alecrim, duas folhas de malva-brava, erva-cidreira e um cálice de aguardente de cana. Toma-se uma xícara bem quente, com açúcar, antes de dormir, e fica-se em resguardo."],"",0],
 ["Hemorroidas","",["Chá de pimentas malaguetas;","Irrigações com água morna."],"",0],
-["Hipertensão","tensão alta",["Alho mastigado em jejum, diariamente;","Chá de folhas de oliveira."],"A hipertensão exige acompanhamento médico. Estes remédios não substituem medicação.",1],
 ["Icterícia","pele ou olhos amarelos",["Chá de rizoma de morangueiro;","Chá de cenouras;","Suco cru de cana-de-açúcar."],"",1],
 ["Infeções externas","",["Óleo de baga de loureiro."],"",0],
 ["Inflamações","",["Banhos de infusão de erva-gigante."],"",0],
@@ -883,26 +878,32 @@ const R=[
 ["Insónia","",["Chá de manjerona ou de erva-cidreira;","Chá de flores de laranjeira;","Chá de pessegueiro."],"",0],
 ["Intestinos","",["Chá de linhaça."],"",0],
 ["Lombrigas","",["Chá de hortelã-pimenta."],"",0],
-["Má circulação","pernas pesadas e frias",["Friccionar as pernas com infusão quente de alecrim;","Banhos de pés em água morna com sal grosso."],"",0],
 ["Mordeduras","picadas de insetos",["Folhas de salsa pisadas;","Folhas de novelos com alho e azeite, pisados."],"",0],
-["Nervos","",["Chá de flor de laranjeira;","Chá de erva-cidreira."],"",0],
+["Nervos","",["Chá de flor de laranjeira;","Água destilada de alface;","Chá de erva-cidreira."],"",0],
 ["Nevralgias","",["Rodelas de batata (semilha) no local da dor;","Cebola branca assada nas brasas, o mais quente possível."],"",0],
 ["Olhos","",["Lavagens com água de macela;","Lavagem com chá preto."],"",0],
-["Pele","",["Chá de hortelã;","Infusão de folhas de malva para lavar."],"",0],
+["Pele","",["Chá de hortelã;",["Chá de malva-do-caminho.","S"]],"",0],
 ["Pústulas","crostas ou feridas de alforras",["Azeite louro."],"",0],
-["Queimaduras","",["Azeite e vinagre em partes iguais;","Sal fino;","Azeite de loureiro ou clara de ovo;","Gel de folha de babosa (aloé vera)."],"Queimaduras graves precisam de cuidados médicos urgentes.",1],
+["Queimaduras","",["Azeite e vinagre em partes iguais;","Sal fino;","Pincelar com azeite de loureiro ou clara de ovo."],"",0],
 ["Raquitismo infantil","",["Mergulhar a criança em mosto acabado de sair da bica do lagar."],"",1],
-["Ressaca","",["Sumo de limão com água morna e açúcar em jejum;","Chá de erva-cidreira;","Caldo de galinha bem temperado."],"",0],
 ["Reumatismo","",["Trazer sempre uma batata (semilha) nova no local doente;","Friccionar com vinagre morno ou com petróleo;","Lavar com infusão bem quente de alecrim;","Banhos de água do mar morna."],"O petróleo irrita e queima a pele.",0],
 ["Rins","cálculos e ácido úrico",["Chá de cavalinha durante vários dias."],"",1],
 ["Rouquidão","",["Clara de ovo batida em castelo com uma colher de açúcar, várias vezes ao dia;","Limão assado nas brasas, em cataplasma na garganta."],"",0],
 ["Sangue","purificar e criar sangue novo",["Chá de urtigas-bravas;","Infusão de azedas em jejum;","Infusão de folhas de nogueira ou de bolsa-de-pastor."],"",0],
-["Tonturas","vertigens",["Chá de alecrim;","Chá de manjerona;","Água com sumo de limão, bebida devagar ao acordar."],"",0],
-["Tosse","",["Infusão de flores de alecrim;","Mel de abelha puro."],"",0],
+["Tosse","",["Infusão de flores de alecrim;",["Sumo de cana-de-açúcar aquecida na chama;","I"],["Chá de funcho, por vezes com mel de abelha.","S"]],"",0],
 ["Úlceras","",["Chá de erva-moura."],"A erva-moura é tóxica.",0],
-["Urticária","comichão e manchas na pele",["Banho com infusão de folhas de malva;","Compressa de chá de erva-moura no local afetado."],"A erva-moura é tóxica. Não usar em crianças pequenas.",0],
 ["Varíola","bexigas",["Esfregar o corpo do doente com sumo de limão."],"",1],
-["Verrugas","",["Friccionar sal na verruga e atirá-lo ao fogo."],"",0]
+["Verrugas","",["Friccionar sal na verruga e atirá-lo ao fogo."],"",0],
+["Tonturas","",[["Três, cinco, sete ou nove pingos de azeite de louro numa colher de sopa de vinho, água, café ou sopa, durante três dias seguidos.","S"]],"",0],
+["Dores de cabeça","",[["Chá de alecrim; também com folhas de tangerineira, laranjeira ou limoeiro, nove dias seguidos;","I"],["Chá de folhas de abacateiro;","I"],["Chá de folhas de arruda;","I"],["Chá de folhas de loureiro.","S"]],"A arruda é tóxica e pode provocar aborto.",0],
+["Tensão alta","hipertensão",[["Chá de folhas de oliveira-brava;","S"],["Chá de flores de carqueja;","I"],["Chá de hortelã-de-cabra;","S"],["Chá de orégãos.","S"]],"Não substitui a medicação.",1],
+["Ciática","",[["Esfregar com azeite de louro e lavar depois com chá de feiteira.","I"]],"A feiteira é tóxica: era só para lavar, não se bebe.",0],
+["Vómitos","",[["Chá de três, cinco ou sete botões de macela por chávena.","I"]],"",0],
+["Enfartamento","estômago pesado",[["Chá de três, cinco ou sete botões de macela por chávena;","I"],["Chá de alecrim com macela.","I"]],"",0],
+["Pernas e pés inchados","",[["Banhos com chá de folhas de sabugueiro;","I"],["Banhos com chá de malva-do-caminho.","I"]],"",0],
+["Stress","",[["Chá de alecrim; também com folhas de tangerineira, laranjeira ou limoeiro, nove dias seguidos;","I"],["Chá de flores de carqueja.","I"]],"",0],
+["Urticária","",[["Chá de erva-de-são-roberto, para beber e para lavar.","S"]],"",0],
+["Falta de apetite por mau-olhado","",[["Chá de uma ou duas folhas de jervão, durante cinco manhãs.","I"]],"",0]
 ];
 const O=[
 ["Mau-olhado ou quebranto","Fraqueza ou azar atribuídos a um mau olhar.",39],
@@ -962,7 +963,7 @@ const drawM=()=>{
  $("mchips").innerHTML=mopts.map(o=>`<button type="button" data-m="${o}" aria-pressed="${o===mf}">${o}</button>`).join("");
  $("letters").innerHTML=LET.map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===ml}">${l}</button>`).join("");
  const rows=R.filter(r=>(mf==="Todas"||(mf==="Com aviso"&&r[3])||(mf==="Doença grave"&&r[4]))&&(!ml||norm(r[0])[0].toUpperCase()===ml)&&(!q||norm(r[0]+" "+r[1]+" "+r[2].join(" ")).includes(q)));
- $("mbody").innerHTML=rows.map(r=>`<tr><td class="p">${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}${r[5]==="E"?`<span class="csrc">Elucidário Madeirense</span>`:""}</td><td><ul>${r[2].map(m=>`<li>${plink(m)}</li>`).join("")}</ul></td><td class="av">${r[3]?`<span class="tag w">Perigoso</span><br>${esc(r[3])}<br>`:""}${r[4]?`<span class="tag g">Doença grave: médico</span>`:""}</td></tr>`).join("");
+ $("mbody").innerHTML=rows.map(r=>`<tr><td class="p">${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}${r[5]==="E"?`<span class="csrc">Elucidário Madeirense</span>`:""}</td><td><ul>${r[2].map(m=>Array.isArray(m)?`<li>${plink(m[0])} <small class="rsrc">${RS[m[1]]}</small></li>`:`<li>${plink(m)}</li>`).join("")}</ul></td><td class="av">${r[3]?`<span class="tag w">Perigoso</span><br>${esc(r[3])}<br>`:""}${r[4]?`<span class="tag g">Doença grave: médico</span>`:""}</td></tr>`).join("");
  $("mempty").hidden=rows.length>0;
  $("mcount").textContent=`${rows.length} de ${R.length}`;
 };
@@ -989,19 +990,25 @@ const PL=[
 ["Losna","Artemisia argentea","Planta endémica. Chá para males do útero, para fazer vir a menstruação e para o estômago.","Por fazer vir a menstruação, deve evitar-se na gravidez.",PS],
 ["Selvageira","Sideritis candicans","Planta endémica. Chá digestivo, muito usado no Porto Santo.","",PS],
 ["Hissopo","Micromeria varia","Chá para acalmar, no Porto Santo.","",PS],
-["Loureiro","Laurus novocanariensis","Planta endémica da Macaronésia, a mais citada nos estudos de etnobotânica da ilha. Chá das folhas para dores de cabeça, constipações e para fazer suar. O azeite de louro, extraído das bagas, era usado para reumatismo, feridas, males do fígado e má circulação. Também entra no perfume das curas do mau-olhado.",FO,""],
-["Lúcia-lima","Aloysia citrodora","Também chamada pessegueiro inglês. Chá das folhas para insónia, nervos, cólicas, febre e como diurético. Muito cultivada junto às casas da ilha pela folha muito perfumada.","",FO],
-["Poejo","Mentha pulegium","Chá para urinar melhor, infeções da bexiga, bronquite, gripe e como expetorante. Na Fajã da Ovelha, era também usado para tirar os frios e combater lombrigas.","O óleo essencial é tóxico. Não tomar na gravidez: pode provocar aborto.",FO],
-["Macela","Helichrysum melaleucum","Planta endémica da Madeira, chamada 'alfinetes-de-senhora' pelas flores amarelas em botão. Chá para o estômago, apetite, intestinos e como diurético. Lavagens para os olhos e para lavar o cabelo.","",FO],
-["Sabugueiro","Sambucus lanceolata","Planta endémica da Madeira. Infusão das flores e dos frutos para constipações; gargarejo da infusão para garganta, amígdalas e dores de dentes.","Os frutos crus contêm sambucina e podem causar mal-estar.",FO],
-["Orégão","Origanum vulgare","Chá para rouquidão, diabetes e doenças do coração. Também usado como condimento e digestivo depois das refeições.","",FO],
-["Malva","Malva sylvestris","Folhas e flores em infusão para inflamações internas; banhos de assento para inflamação e furúnculos. Também em emplastros para abcessos amadurecerem.","",FO],
-["Pitangueira","Eugenia uniflora","Introduzida das Américas. Chá das folhas para bronquite e para baixar o colesterol. Os frutos vermelhos são comestíveis.","",FO],
-["Limoeiro","Citrus limon","Chá das folhas para dormir e para a gripe. O sumo do limão para a garganta, como expetorante e para purificar o fígado em jejum.","",FO],
-["Amor-de-burro","Galium aparine","Chá para problemas renais, perda de proteína pela urina e para lavar chagas e pequenas feridas.","",FO],
-["Nogueira","Juglans regia","Infusão das folhas para purificar o sangue. Também se usava para tingir o cabelo escuro e tratar alguns problemas de pele.","As folhas em grande quantidade podem ser irritantes.",FO],
-["Erva-gigante","Gunnera tinctoria","Introduzida. Infusões em banhos para inflamações externas e erisipela. As folhas gigantes são uma das imagens características da ilha.","Planta invasora na Madeira. Não ingerir.",FO],
-["Quebra-panela","Hypericum glandulosum","Planta endémica da Madeira. Infusão das folhas como sedativo, tónico e soporífero, para acalmar e ajudar a adormecer.","Não confundir com hipericão (Hypericum perforatum), que tem interações medicamentosas graves.",FO]
+["Loureiro","Laurus novocanariensis","Endémica da Macaronésia. Azeite das bagas em feridas, para a prisão de ventre, tonturas e reumatismo. Chá das folhas para gripes, constipações e dores de cabeça.","Os antigos diziam que abusar destes chás faz mal ao coração.","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Pessegueiro inglês","Aloysia citrodora","É a lúcia-lima, também chamada berbina. Chá das folhas para o coração e a gripe; com erva-cidreira, para dormir.","","Livro etnobotânico da Ilha, Santana"],
+["Poejo","Mentha pulegium","Chá para as dores de cabeça e a boa disposição. Também para os intestinos, o estômago, a bronquite e a asma.","Não se toma na gravidez: faz vir a menstruação e o óleo é tóxico.","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Macela","Chamaemelum nobile","Chá dos botões para o estômago, as dores de barriga e os vómitos. Também em aguardente, com mel e outras ervas.","","Livro etnobotânico da Ilha, Santana"],
+["Perpétua-branca","Helichrysum melaleucum","Endémica da Madeira. Chá de um raminho para a bronquite; também para a tosse e a laringite.","","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Sabugueiro","Sambucus lanceolata","Endémica da Madeira. Chá das flores ou das folhas em gargarejos para a garganta, e banhos para pernas e pés inchados.","O povo diz que o chá não se pode dar às crianças.","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Orégãos","Origanum vulgare","Chá para a tosse, o colesterol, a diabetes e a tensão alta.","","Sandro Sousa (2023)"],
+["Malva-do-caminho","Lavatera cretica","Folhas fervidas sobre chagas e inchaços, e banhos para pés e pernas inchados. Chá para os nervos, a pele e a prisão de ventre.","","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Pitangueira","Eugenia uniflora","Chá das folhas para a bronquite e chá de pitanga para o colesterol.","","Cátia Olim (2011)"],
+["Limoeiro","Citrus limon","Chá da casca do limão para a gripe, e rodelas com açúcar para a garganta inflamada.","","Livro etnobotânico da Ilha, Santana"],
+["Amor-de-burro","Bidens pilosa","Chá dos caules para a diarreia e das folhas para a diabetes. Também para lavar chagas.","","Livro etnobotânico da Ilha, Santana · Cátia Olim (2011)"],
+["Nogueira","Juglans regia","Infusão das folhas, bebida durante algum tempo, para purificar o sangue.","","Cátia Olim (2011)"],
+["Erva-gigante","Acanthus mollis","Folha esmagada sobre feridas, ou frita sobre furúnculos. Infusão em banhos para inflamações e erisipela.","","Livro etnobotânico da Ilha, Santana · Cátia Olim (2011)"],
+["Quebra-panela","Bystropogon maderensis e B. punctatus","Endémicas da Laurissilva. Chá calmante e para dormir; folhas quentes sobre os furúnculos.","","Sandro Sousa (2023)"],
+["Hortelã-de-cabra","Cedronella canariensis","Endémica da Macaronésia. Chá para o colesterol, a tensão alta, as dores de cabeça e para dormir.","","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Carqueja","Ulex europaeus","Na Madeira é o nome do tojo. Chá das flores para dores de cabeça, tensão alta, stress e insónias.","","Livro etnobotânico da Ilha, Santana"],
+["Erva-de-são-roberto","Geranium purpureum","Chá para o estômago e os intestinos. Para beber ou lavar, na urticária e noutros males da pele.","","Livro etnobotânico da Ilha, Santana · Sandro Sousa (2023)"],
+["Jervão","Verbena officinalis","Chá de uma ou duas folhas para a falta de apetite por mau-olhado, a má disposição e o estômago.","","Livro etnobotânico da Ilha, Santana"],
+["Feiteira","Pteridium aquilinum","Chá para lavar o sítio da dor ciática, depois de esfregado com azeite de louro.","Tóxica: só por fora, não se bebe.","Livro etnobotânico da Ilha, Santana"]
 ];
 const pslug=s=>norm(s).replace(/[^a-z]+/g,"-");
 $("plants").innerHTML=PL.map(x=>`<article class="plant" id="pl-${pslug(x[0])}"><h3>${esc(x[0])}</h3><i>${esc(x[1])}</i><p>${esc(x[2])}</p>${x[3]?`<p class="warnp">${esc(x[3])}</p>`:""}<span class="psrc">${esc(x[4])}</span></article>`).join("");
@@ -1010,10 +1017,10 @@ const F=[
 ["A fonte principal",[
  ["Cátia Olim (2011), Património Cultural Regional: Crenças e Tradições","Dissertação de mestrado, Universidade da Madeira. Crenças, mezinhas e 153 orações de cura.","https://digituma.uma.pt/bitstreams/c19993d0-a372-46d6-80f5-39d7553cd7a6/download"]]],
 ["Crenças, curas e feitiçaria na Madeira",[
- ["Elucidário Madeirense: Crenças populares","As bruxas, o mau ar e as adivinhas da noite de São João, no início do século XX.","https://elucidariomadeirense.pt/en/articles/1072"],
- ["Elucidário Madeirense: Mau olhado","O teste do azeite, a cura à distância e os chifres de proteção.","https://elucidariomadeirense.pt/en/articles/2226"],
- ["Elucidário Madeirense: Medicina campestre","Os remédios do campo e as curandeiras que endireitavam ossos.","https://elucidariomadeirense.pt/en/articles/2234"],
- ["Elucidário Madeirense: Bucho encostado","A massagem com azeite e a reza da murta.","https://elucidariomadeirense.pt/en/articles/592"],
+ ["Elucidário Madeirense: Crenças populares","As bruxas, o mau ar e as adivinhas da noite de São João, no início do século XX.","https://elucidariomadeirense.pt/en/a/crencas-populares/"],
+ ["Elucidário Madeirense: Mau olhado","O teste do azeite, a cura à distância e os chifres de proteção.","https://elucidariomadeirense.pt/en/a/mau-olhado/"],
+ ["Elucidário Madeirense: Medicina campestre","Os remédios do campo e as curandeiras que endireitavam ossos.","https://elucidariomadeirense.pt/en/a/medicina-campestre/"],
+ ["Elucidário Madeirense: Bucho encostado","A massagem com azeite e a reza da murta.","https://elucidariomadeirense.pt/en/a/bucho-encostado/"],
  ["Bruno Abreu Costa (2021), A Superstição perante o Inquisidor (Madeira, 1618)","Arquivo Histórico da Madeira, Nova Série, n.º 3. Adivinhas, magia amorosa e a visita do inquisidor.","https://ahm-abm.madeira.gov.pt/index.php/ahm/article/view/56"],
  ["João Xavier Pinheiro Miguel (2021), Bruxas e Diabos: figuras do mal na literatura madeirense","Dissertação de mestrado, Universidade da Madeira.","https://digituma.uma.pt/entities/publication/750f6fa5-9032-4934-bd75-02159280533f"],
  ["Sílvia Gomes (2019), Visconde do Porto da Cruz: um estudioso da cultura madeirense","Arquivo Histórico da Madeira. Sobre o folclorista citado em muitas destas crenças.","https://ahm-abm.madeira.gov.pt/index.php/ahm/article/view/21"]]],

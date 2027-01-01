@@ -14,14 +14,14 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="André Aguiar">
   <meta property="og:url" content="https://andreaguiar.org/cv.html">
-  <meta property="og:title" content="CV — André Aguiar">
+  <meta property="og:title" content="CV · André Aguiar">
   <meta property="og:description" content="Curriculum Vitae de André Aguiar — Projetista FTTH e designer multidisciplinar, Madeira.">
-  <meta property="og:image" content="https://andreaguiar.org/favicon.png">
+  <meta property="og:image" content="https://andreaguiar.org/assets/og.png">
   <meta property="og:locale" content="pt_PT">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CV — André Aguiar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CV · André Aguiar">
   <meta name="twitter:description" content="Curriculum Vitae — Projetista FTTH e designer, Madeira.">
-  <meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+  <meta name="twitter:image" content="https://andreaguiar.org/assets/og.png">
   <!-- Theme/lang init (prevents flash of unstyled theme) -->
   <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,35 +31,35 @@
     :root {
       --bg:#EFE7DA;--surface:#E6DDD0;--surface2:#DDD4C5;
       --border:#C8BEA8;--border2:#B8AC94;
-      --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
+      --text:#1A4D35;--muted:#35604A;--hint:#486C57;--gold:#C85218;--mass:#E2D8C8;
     }
     [data-theme="dark"] {
       --bg:#152514;--surface:#182C18;--surface2:#1B311A;
       --border:#233E20;--border2:#294C2A;
-      --text:#EFE7DA;--muted:#8ABAA0;--hint:#507A65;--gold:#E86820;
+      --text:#EFE7DA;--muted:#8ABAA0;--hint:#74997F;--gold:#E86820;--mass:#1C341B;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;-webkit-font-smoothing:antialiased;min-height:100vh}
+    html{scroll-behavior:smooth;overflow-x:clip}
+    body{overflow-x:clip;font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;-webkit-font-smoothing:antialiased;min-height:100vh}
 
-    header{border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;transition:background .3s}
-    .topbar{display:flex;align-items:center;justify-content:space-between;padding:17px 32px;max-width:960px;margin:0 auto}
+    header{position:sticky;top:14px;z-index:100;padding:0 16px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;max-width:960px;margin:14px auto 0;background:var(--bg);border:1px solid var(--border);border-radius:100px;transition:background .3s}
     .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
     .logo-mark{width:34px;height:34px;flex-shrink:0}
     .logo-text{display:flex;flex-direction:column}
     .logo-top{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1}
     .logo-bottom{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:var(--gold);letter-spacing:-.03em;line-height:1.1}
     .topbar-r{display:flex;align-items:center;gap:10px}
-    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--surface)}
+    .lang-toggle{display:flex;border:1px solid var(--border);border-radius:100px;overflow:hidden;background:var(--surface)}
     .lang-btn{font-size:12px;font-weight:500;padding:7px 14px;background:transparent;border:none;cursor:pointer;color:var(--muted);font-family:'Instrument Sans',sans-serif;transition:background .2s,color .2s;letter-spacing:.04em}
-    .lang-btn.on{background:var(--gold);color:var(--bg)}
+    .lang-btn.on{background:var(--text);color:var(--bg)}
     .theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:border-color .2s,color .2s}
     .theme-btn:hover{border-color:var(--border2);color:var(--text)}
     .theme-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
     .i-sun,.i-moon{display:none}
     [data-theme="light"] .i-sun{display:block}
     [data-theme="dark"]  .i-moon{display:block}
-    .print-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:7px 14px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:'Instrument Sans',sans-serif;letter-spacing:.04em;transition:border-color .2s,color .2s;text-decoration:none}
+    .print-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:'Instrument Sans',sans-serif;letter-spacing:.04em;transition:border-color .2s,color .2s;text-decoration:none}
     .print-btn:hover{border-color:var(--border2);color:var(--text)}
     .print-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;flex-shrink:0}
 
@@ -69,10 +69,10 @@
       body,[data-theme],[data-theme="dark"]{
         --bg:#ffffff;--surface:#f5f2eb;--surface2:#E6DDD0;
         --border:#C8BEA8;--border2:#B8AC94;
-        --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
+        --text:#1A4D35;--muted:#35604A;--hint:#486C57;--gold:#C85218;
       }
       body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      header,.cv-ftr,.print-btn{display:none!important}
+      header,.cv-ftr,.print-btn,.cv-hdr::before,.cv-hdr::after{display:none!important}
       .cv{padding:0;max-width:none}
       *{transition:none!important}
       a{text-decoration:none;color:inherit}
@@ -84,7 +84,9 @@
     /* CV */
     .cv{max-width:720px;margin:0 auto;padding:64px 32px 88px}
 
-    .cv-hdr{padding-bottom:40px;border-bottom:1px solid var(--border);margin-bottom:52px}
+    .cv-hdr{position:relative;isolation:isolate;padding-bottom:88px;margin-bottom:40px}
+    .cv-hdr::before{content:'';position:absolute;z-index:-1;right:-60px;bottom:20px;width:400px;height:200px;border-radius:200px 200px 0 0;background:var(--mass)}
+    .cv-hdr::after{content:'';position:absolute;z-index:-1;left:50%;bottom:-70px;transform:translateX(-50%);width:130vw;height:120px;border-radius:50%;background:var(--bg);border-top:2px solid var(--gold);clip-path:inset(0 0 50% 0)}
     .cv-name{font-family:'Instrument Serif',serif;font-size:clamp(36px,5vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.025em;color:var(--text);margin-bottom:10px}
     .cv-name em{font-style:italic;color:var(--gold)}
     .cv-role{font-size:16px;color:var(--muted);margin-bottom:20px;line-height:1.5}
@@ -97,7 +99,7 @@
     .cv-sec{margin-bottom:52px}
     .cv-sec:last-of-type{margin-bottom:0}
     .cv-sec-title{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:28px;display:flex;align-items:center;gap:12px}
-    .cv-sec-title::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0}
+    .cv-sec-title::before{content:'';width:18px;height:9px;border-radius:9px 9px 0 0;background:var(--gold);flex-shrink:0}
 
     /* ITEMS */
     .cv-item{margin-bottom:36px}
@@ -120,7 +122,7 @@
 
     /* TAGS */
     .cv-tags{display:flex;flex-wrap:wrap;gap:8px}
-    .cv-tag{font-size:12px;font-weight:500;padding:5px 13px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);letter-spacing:.03em}
+    .cv-tag{font-size:12px;font-weight:500;padding:5px 13px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--muted);letter-spacing:.03em}
 
     /* FOOTER */
     .cv-ftr{padding-top:52px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -136,7 +138,9 @@
 
     @media(max-width:580px){
       .cv{padding:40px 20px 60px}
-      .topbar{padding:17px 20px}
+      .logo-text{display:none}
+      .cv-hdr{padding-bottom:64px}
+      .cv-hdr::before{width:260px;height:130px}
       .cv-item-top,.cv-edu-item{flex-direction:column;gap:4px}
     }
 
@@ -148,13 +152,13 @@
       :root,html,body,[data-theme],[data-theme="dark"]{
         --bg:#ffffff;--surface:#f5f2eb;--surface2:#E6DDD0;
         --border:#C8BEA8;--border2:#B8AC94;
-        --text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;
+        --text:#1A4D35;--muted:#35604A;--hint:#486C57;--gold:#C85218;
       }
       html,body{background:#fff!important;color:#1A4D35!important}
       body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
       /* oculta UI */
-      header,.cv-ftr,.print-btn{display:none!important}
+      header,.cv-ftr,.print-btn,.cv-hdr::before,.cv-hdr::after{display:none!important}
 
       /* layout */
       .cv{padding:0;max-width:none;margin:0}
@@ -164,7 +168,7 @@
       .cv-role{font-size:13px;margin-bottom:14px}
       .cv-contacts{gap:4px 16px}
       .cv-ct{font-size:12px}
-      .cv-hdr{padding-bottom:24px;margin-bottom:32px}
+      .cv-hdr{padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid var(--border)}
       .cv-sec{margin-bottom:28px}
       .cv-sec-title{font-size:10px;padding-bottom:8px;margin-bottom:18px}
       .cv-item{margin-bottom:20px}
@@ -217,7 +221,7 @@
   </nav>
 </header>
 
-<div class="cv" id="cvDoc" data-lang="pt">
+<main class="cv" id="cvDoc" data-lang="pt">
 
   <!-- HEADER -->
   <div class="cv-hdr">
@@ -226,7 +230,7 @@
     <p class="cv-role en">FTTH Project Manager · Design &amp; Digital Tools</p>
     <div class="cv-contacts">
       <a class="cv-ct" href="mailto:me@andreaguiar.org">me@andreaguiar.org</a>
-      <a class="cv-ct" href="https://andreaguiar.org" target="_blank">andreaguiar.org</a>
+      <a class="cv-ct" href="https://andreaguiar.org">andreaguiar.org</a>
       <a class="cv-ct" href="tel:+351965290721">(+351) 965 290 721</a>
       <span class="cv-ct" style="cursor:default">
         <span class="pt">Ilha da Madeira, Portugal</span>
@@ -371,7 +375,7 @@
     <p><a href="mailto:me@andreaguiar.org">me@andreaguiar.org</a></p>
   </div>
 
-</div>
+</main>
 
 <script>
   const html=document.documentElement,tb=document.getElementById('themeBtn');
@@ -389,7 +393,9 @@
     html.setAttribute('lang',l);
     document.getElementById('bPT').classList.toggle('on',l==='pt');
     document.getElementById('bEN').classList.toggle('on',l==='en');
+    localStorage.setItem('aa-lang',l);
   }
+  setLang(localStorage.getItem('aa-lang')||'pt');
 </script>
 </body>
 </html>

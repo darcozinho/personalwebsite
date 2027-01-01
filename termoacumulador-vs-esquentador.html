@@ -9,83 +9,26 @@
 <title>Termoacumulador vs esquentador · André Aguiar</title>
 <meta name="description" content="Compara o custo total de aquecimento de água. Descobre quando o solar PV vira o jogo a favor do termoacumulador.">
 <meta name="author" content="André Aguiar">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://andreaguiar.org/termoacumulador-vs-esquentador.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="André Aguiar">
 <meta property="og:url" content="https://andreaguiar.org/termoacumulador-vs-esquentador.html">
-<meta property="og:title" content="Termoacumulador vs esquentador — André Aguiar">
+<meta property="og:title" content="Termoacumulador vs esquentador · André Aguiar">
 <meta property="og:description" content="Compara o custo total de aquecimento de água. Descobre quando o solar PV vira o jogo a favor do termoacumulador.">
-<meta property="og:image" content="https://andreaguiar.org/favicon.png">
+<meta property="og:image" content="https://andreaguiar.org/assets/og.png">
 <meta property="og:locale" content="pt_PT">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Termoacumulador vs esquentador — André Aguiar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Termoacumulador vs esquentador · André Aguiar">
 <meta name="twitter:description" content="Compara o custo total de aquecimento de água com termoacumulador vs esquentador.">
-<meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+<meta name="twitter:image" content="https://andreaguiar.org/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/calc.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-/* ── TOKENS ── */
-:root{
-  --c-bg:#EFE7DA; --c-surface:#E6DDD0; --c-surface2:#DDD4C5;
-  --c-border:#C8BEA8; --c-border2:#B8AC94;
-  --c-text:#1A4D35; --c-text2:#4A7A5C; --c-text3:#7A9E8A;
-  --c-accent:#C85218; --c-accent2:#A84510; --c-accent-pale:#F0EAD8;
-  --c-green:#2a6e3f; --c-green-pale:#e8f5ed; --c-green-border:#a8d5bc;
-  --c-red:#b83232; --c-red-pale:#fdecea; --c-red-border:#f5c6c2;
-  --c-amber:#7a5000; --c-amber-pale:#fef9ec; --c-amber-border:#e8c870;
-  --c-orange:#a05000; --c-orange-pale:#fdf2e8; --c-orange-border:#f0c490;
-  --c-blue:#2860a0; --c-blue-pale:#e8f0fa; --c-blue-border:#b8d0e8;
-  --r:10px; --r-sm:6px; --r-lg:14px;
-  --shadow: 0 1px 3px rgba(28,34,56,.06), 0 1px 2px rgba(28,34,56,.04);
-}
-html[data-theme="dark"]{
-  --c-bg:#152514; --c-surface:#182C18; --c-surface2:#1B311A;
-  --c-border:#233E20; --c-border2:#294C2A;
-  --c-text:#EFE7DA; --c-text2:#8ABAA0; --c-text3:#507A65;
-  --c-accent:#E86820; --c-accent2:#C85218; --c-accent-pale:#152E20;
-  --c-green:#4caf82; --c-green-pale:#0d2a1a; --c-green-border:#1d5535;
-  --c-red:#e57373; --c-red-pale:#2a0d0d; --c-red-border:#5c2020;
-  --c-amber:#f5c842; --c-amber-pale:#2a1f00; --c-amber-border:#5a4000;
-  --c-orange:#e8830a; --c-orange-pale:#2a1808; --c-orange-border:#5a3210;
-  --c-blue:#5fa3e8; --c-blue-pale:#0d1d2a; --c-blue-border:#1d3a55;
-  --shadow: 0 1px 3px rgba(0,0,0,.3);
-}
-[data-lang="pt"] [lang="en"] { display: none; }
-[data-lang="en"] [lang="pt"] { display: none; }
-
-/* ── BASE ── */
-html{scroll-behavior:smooth;font-size:15px}
-body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(--c-text);min-height:100vh;line-height:1.5;transition:background .2s,color .2s;-webkit-font-smoothing:antialiased}
-
-/* ── HERO ── */
-.hero{background:var(--c-bg);padding:0;border-bottom:1px solid var(--c-border)}
-.hero-nav{
-  max-width:960px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:17px 32px;border-bottom:1px solid var(--c-border);
-}
-@media(max-width:600px){.hero-nav{padding:14px 20px}}
-.nav-actions{display:flex;gap:20px;align-items:center}
-.nav-btn{
-  padding:7px 14px;border-radius:0;border:none;background:transparent;
-  font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:500;
-  color:var(--c-text2);cursor:pointer;transition:background .15s,color .15s;letter-spacing:.04em;
-}
-.nav-btn.active{background:var(--c-accent);color:var(--c-bg)}
-.nav-btn:hover:not(.active){color:var(--c-text)}
-.nav-icon-btn{
-  width:34px;height:34px;border-radius:50%;border:1px solid var(--c-border);
-  background:var(--c-surface);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--c-text2);transition:border-color .2s,color .2s;
-}
-.nav-icon-btn:hover{border-color:var(--c-border2);color:var(--c-text)}
-.i-sun,.i-moon{display:none}
-[data-theme="light"] .i-sun{display:block}
-[data-theme="dark"]  .i-moon{display:block}
+:root{--c-blue-pale:#e8f0fa;--c-blue-border:#b8d0e8}
+html[data-theme="dark"]{--c-blue-pale:#0d1d2a;--c-blue-border:#1d3a55}
 .hero-body{max-width:840px;margin:0 auto;padding:3.5rem 0 4rem;text-align:center}
 .hero-kicker{
   font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
@@ -192,8 +135,6 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
   border-radius:var(--r);padding:1rem;
   transition:border-color .2s;
 }
-.car-block.termo{border-top:3px solid var(--c-blue)}
-.car-block.esq{border-top:3px solid var(--c-orange)}
 .car-head{
   display:flex;align-items:center;gap:9px;margin-bottom:.85rem;
   padding-bottom:.7rem;border-bottom:1px solid var(--c-border);
@@ -540,7 +481,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
       <span lang="en">Back to home</span>
     </a>
     <div class="nav-actions">
-      <div style="display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-surface)">
+      <div class="lang-toggle">
         <button class="nav-btn active" id="btnPT">PT</button>
         <button class="nav-btn" id="btnEN">EN</button>
       </div>
@@ -636,7 +577,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
           </div>
           <div>
             <div class="car-name"><span lang="pt">Termoacumulador</span><span lang="en">Tank heater</span></div>
-            <div class="car-name-sub"><span lang="pt">eléctrico</span><span lang="en">electric</span></div>
+            <div class="car-name-sub"><span lang="pt">elétrico</span><span lang="en">electric</span></div>
           </div>
         </div>
 
@@ -646,7 +587,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
         </label>
         <div class="car-info">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span><span lang="pt">Resistência eléctrica · aquece o depósito e mantém a temperatura</span><span lang="en">Electric resistance · heats and maintains tank temperature</span></span>
+          <span><span lang="pt">Resistência elétrica · aquece o depósito e mantém a temperatura</span><span lang="en">Electric resistance · heats and maintains tank temperature</span></span>
         </div>
       </div>
 
@@ -668,7 +609,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
         </label>
         <div class="car-info esq">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span><span lang="pt">Aquece on-demand · inspecção obrigatória de 2 em 2 anos (~130 €)</span><span lang="en">On-demand heating · mandatory inspection every 2 years (~130 €)</span></span>
+          <span><span lang="pt">Aquece on-demand · inspeção obrigatória de 2 em 2 anos (~130 €)</span><span lang="en">On-demand heating · mandatory inspection every 2 years (~130 €)</span></span>
         </div>
       </div>
     </div>
@@ -682,7 +623,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
     <div style="margin-bottom:.5rem">
       <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--c-blue);margin-bottom:.65rem;display:flex;align-items:center;gap:6px">
         <span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c-blue);flex-shrink:0"></span>
-        <span lang="pt">Termoacumulador — Electricidade</span><span lang="en">Tank heater — Electricity</span>
+        <span lang="pt">Termoacumulador — Eletricidade</span><span lang="en">Tank heater — Electricity</span>
       </div>
       <div style="margin-bottom:.65rem">
         <div style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--c-text3);margin-bottom:.4rem">
@@ -692,7 +633,7 @@ body{font-family:'Instrument Sans',sans-serif;background:var(--c-bg);color:var(-
         <div class="eem-info-badge" id="eem-info-badge"></div>
       </div>
       <label class="big-input" for="kwh-num">
-        <span class="big-input-lbl"><span lang="pt">Electricidade (preço base s/ IVA)</span><span lang="en">Electricity (base price excl. VAT)</span></span>
+        <span class="big-input-lbl"><span lang="pt">Eletricidade (preço base s/ IVA)</span><span lang="en">Electricity (base price excl. VAT)</span></span>
         <div class="big-input-row">
           <input type="number" id="kwh-num" inputmode="decimal" min="0.001" max="2" step="any" value="0.1673">
           <span class="big-input-unit">€/kWh</span>
@@ -984,7 +925,7 @@ const T = {
 
     barsTermo: 'Termoacumulador — onde vai o dinheiro',
     barsEsq: 'Esquentador — onde vai o dinheiro',
-    barEnergia: 'Electricidade',
+    barEnergia: 'Eletricidade',
     barGas: 'Gás',
     barManut: 'Manutenção',
     barEquip: 'Equipamento',
@@ -1002,12 +943,12 @@ const T = {
 
     accItems: [
       '<strong>Energia útil:</strong> Q = m · c · ΔT, onde m = litros/dia (aproximação 1L = 1kg), c = 4,186 kJ/(kg·°C) e ΔT = T<sub>quente</sub> − T<sub>fria</sub>.',
-      '<strong>Termoacumulador:</strong> custo anual = energia útil diária × 365 × preço médio €/kWh eléctrico. O preço médio é a ponderação entre tarifa cheia e tarifa vazio/solar conforme a percentagem de aproveitamento.',
+      '<strong>Termoacumulador:</strong> custo anual = energia útil diária × 365 × preço médio €/kWh elétrico. O preço médio é a ponderação entre tarifa cheia e tarifa vazio/solar conforme a percentagem de aproveitamento.',
       '<strong>Esquentador:</strong> custo anual = energia útil diária × 365 × preço €/kWh do gás. O preço por kWh é convertido a partir do preço €/m³ usando 1 m³ ≈ 10,55 kWh (PCS gás natural PT).',
-      '<strong>CO₂:</strong> 0,16 kg/kWh para electricidade do mix PT (2024, ~75% renovável); 0,20 kg/kWh para gás natural (combustão).',
+      '<strong>CO₂:</strong> 0,16 kg/kWh para eletricidade do mix PT (2024, ~75% renovável); 0,20 kg/kWh para gás natural (combustão).',
     ],
     fcells: [
-      {l:'Termoacumulador', v:'Resistência eléctrica<br>Compatível com solar PV e bi-horário<br>Custo de aquisição não incluído'},
+      {l:'Termoacumulador', v:'Resistência elétrica<br>Compatível com solar PV e bi-horário<br>Custo de aquisição não incluído'},
       {l:'Esquentador a gás', v:'Aquecimento on-demand<br>Inspecção obrigatória de 2/2 anos<br>Custo de aquisição não incluído'},
       {l:'Sobre', v:'Ferramenta indicativa independente<br>Não considera variações futuras de preços'},
     ],
@@ -1151,7 +1092,7 @@ function validate() {
     {id:'anos-num',    lbl: L?'Horizonte':'Horizon'},
     {id:'termo-manut', lbl: L?'Manutenção termoacumulador':'Tank maintenance'},
     {id:'esq-manut',   lbl: L?'Manutenção esquentador':'Gas maintenance'},
-    {id:'kwh-num',     lbl: L?'Preço electricidade':'Electricity price'},
+    {id:'kwh-num',     lbl: L?'Preço eletricidade':'Electricity price'},
     ...(gasMode === 'gasnat' ? [{id:'gas-num', lbl: L?'Preço do gás':'Gas price'}] : []),
     ...(gasMode === 'butano' ? [{id:'gas-butano-price', lbl: L?'Preço da garrafa':'Bottle price'}] : []),
   ];

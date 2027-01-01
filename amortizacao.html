@@ -14,17 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="André Aguiar">
 <meta property="og:url" content="https://andreaguiar.org/amortizacao.html">
-<meta property="og:title" content="Prestação após amortização antecipada — André Aguiar">
+<meta property="og:title" content="Amortização antecipada · André Aguiar">
 <meta property="og:description" content="Simula a tua nova prestação ou novo prazo após uma amortização antecipada do crédito habitação. Compara amortizar vs investir.">
-<meta property="og:image" content="https://andreaguiar.org/favicon.png">
+<meta property="og:image" content="https://andreaguiar.org/assets/og.png">
 <meta property="og:locale" content="pt_PT">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Prestação após amortização antecipada — André Aguiar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amortização antecipada · André Aguiar">
 <meta name="twitter:description" content="Simula a tua nova prestação ou prazo após amortizar. Compara amortizar vs investir.">
-<meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+<meta name="twitter:image" content="https://andreaguiar.org/assets/og.png">
 <!-- Theme/lang init (prevents flash of unstyled theme) -->
 <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/calc.css">
 <style>
@@ -132,12 +133,12 @@
 /* ── SEGMENTED ── */
 .segmented{
   display:flex;background:var(--c-surface2);border:1px solid var(--c-border);
-  border-radius:var(--r);padding:3px;gap:3px;margin-top:.85rem;
+  border-radius:100px;padding:3px;gap:3px;margin-top:.85rem;
 }
 .seg-btn{
   flex:1;padding:.65rem .8rem;border:none;background:transparent;
   font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:500;
-  color:var(--c-text2);cursor:pointer;border-radius:calc(var(--r) - 4px);
+  color:var(--c-text2);cursor:pointer;border-radius:100px;
   transition:background .18s, color .18s;letter-spacing:.01em;
 }
 .seg-btn:hover:not(.active){color:var(--c-text)}
@@ -309,7 +310,7 @@
       <span lang="en">Back to home</span>
     </a>
     <div class="nav-actions">
-      <div style="display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-surface)">
+      <div class="lang-toggle">
         <button class="nav-btn active" id="btnPT">PT</button>
         <button class="nav-btn" id="btnEN">EN</button>
       </div>
@@ -350,7 +351,7 @@
       <label class="big-input" for="taxa-num">
         <span class="big-input-lbl"><span lang="pt">Taxa anual</span><span lang="en">Annual rate</span></span>
         <div class="big-input-row">
-          <input type="number" id="taxa-num" inputmode="decimal" min="0" max="50" step="any" value="3,75">
+          <input type="number" id="taxa-num" inputmode="decimal" min="0" max="50" step="any" value="3.75">
           <span class="big-input-unit">%</span>
         </div>
       </label>
@@ -386,7 +387,7 @@
       <label class="big-input" for="comis-num">
         <span class="big-input-lbl"><span lang="pt">Comissão</span><span lang="en">Fee</span></span>
         <div class="big-input-row">
-          <input type="number" id="comis-num" inputmode="decimal" min="0" max="10" step="any" value="0,5">
+          <input type="number" id="comis-num" inputmode="decimal" min="0" max="10" step="any" value="0.5">
           <span class="big-input-unit">%</span>
         </div>
       </label>
@@ -981,6 +982,7 @@ function renderQuick() {
   el.addEventListener('focus', () => {
     const v = readMoney(id, 0, 0, 1e9);
     el.value = v || '';
+    setTimeout(() => { if (document.activeElement === el) el.select(); }, 0);
   });
   el.addEventListener('input', calc);
   el.addEventListener('blur', () => {

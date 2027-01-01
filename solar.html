@@ -14,17 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="André Aguiar">
 <meta property="og:url" content="https://andreaguiar.org/solar.html">
-<meta property="og:title" content="Solar RAM — Simulador fotovoltaico para a Madeira">
+<meta property="og:title" content="Simulador solar · André Aguiar">
 <meta property="og:description" content="Calcula painéis, bateria e poupança real com as tarifas EEM 2026. Gratuito, sem registos.">
-<meta property="og:image" content="https://andreaguiar.org/favicon.png">
+<meta property="og:image" content="https://andreaguiar.org/assets/og.png">
 <meta property="og:locale" content="pt_PT">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Solar RAM — Simulador fotovoltaico para a Madeira">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulador solar · André Aguiar">
 <meta name="twitter:description" content="Calcula painéis, bateria e poupança real com as tarifas EEM 2026.">
-<meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+<meta name="twitter:image" content="https://andreaguiar.org/assets/og.png">
 <!-- Theme/lang init (prevents flash of unstyled theme) -->
 <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/calc.css">
 <style>
@@ -279,7 +280,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
       <span lang="en">Back to home</span>
     </a>
     <div class="nav-actions">
-      <div style="display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-surface)">
+      <div class="lang-toggle">
         <button class="nav-btn active" id="btnPT">PT</button>
         <button class="nav-btn" id="btnEN">EN</button>
       </div>
@@ -309,7 +310,7 @@ hr{border:none;border-top:1px solid var(--c-border);margin:.9rem 0}
 
       <div class="field">
         <div class="field-row"><span class="field-label" id="lbl-potencia">Potência contratada</span></div>
-        <select class="field-select" id="potencia">
+        <select class="field-select" id="potencia" aria-label="Potência contratada">
           <option value="0.0764" data-kva="1.15" data-pt="1,15 kVA — 0,0764 €/dia" data-en="1.15 kVA — €0.0764/day">1,15 kVA — 0,0764 €/dia</option>
           <option value="0.1373" data-kva="2.30" data-pt="2,30 kVA — 0,1373 €/dia" data-en="2.30 kVA — €0.1373/day">2,30 kVA — 0,1373 €/dia</option>
           <option value="0.1919" data-kva="3.45" data-pt="3,45 kVA — 0,1919 €/dia" data-en="3.45 kVA — €0.1919/day">3,45 kVA — 0,1919 €/dia</option>

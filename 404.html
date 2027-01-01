@@ -2,32 +2,38 @@
 <html lang="pt" data-theme="dark" data-lang="pt">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 · André Aguiar</title>
 <meta name="robots" content="noindex">
 <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#EFE7DA;--surface:#E6DDD0;--text:#1A4D35;--muted:#4A7A5C;--hint:#7A9E8A;--gold:#C85218;--border:#C8BEA8}
-[data-theme="dark"]{--bg:#152514;--surface:#182C18;--text:#EFE7DA;--muted:#8ABAA0;--hint:#507A65;--gold:#E86820;--border:#233E20}
+:root{--bg:#EFE7DA;--surface:#E6DDD0;--text:#1A4D35;--muted:#35604A;--hint:#486C57;--gold:#C85218;--mass:#E2D8C8}
+[data-theme="dark"]{--bg:#152514;--surface:#182C18;--text:#EFE7DA;--muted:#8ABAA0;--hint:#74997F;--gold:#E86820;--mass:#1C341B}
 [data-lang="pt"] [lang="en"]{display:none}
 [data-lang="en"] [lang="pt"]{display:none}
-body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;-webkit-font-smoothing:antialiased}
-.box{max-width:480px;text-align:center}
-.code{font-family:'Instrument Serif',serif;font-size:clamp(80px,18vw,140px);font-weight:400;color:var(--gold);line-height:1;letter-spacing:-.04em;margin-bottom:16px}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+.box{width:100%;max-width:480px;text-align:center}
+.code{position:relative;display:flex;align-items:flex-end;justify-content:center;width:min(340px,80vw);aspect-ratio:2/1;margin:0 auto;padding-bottom:10px;border-radius:340px 340px 0 0;background:var(--gold);color:var(--bg);font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(84px,24vw,112px);line-height:1;letter-spacing:-.04em}
+.line{position:relative;left:50%;transform:translateX(-50%);width:130vw;height:120px;margin:-8px 0 -84px;border-radius:50%;background:var(--bg);border-top:2px solid var(--gold)}
+.txt{position:relative}
 h1{font-family:'Instrument Serif',serif;font-size:clamp(24px,4vw,32px);font-weight:400;margin-bottom:12px;letter-spacing:-.02em}
 p{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:28px}
-a{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:10px;background:var(--gold);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none;transition:opacity .2s}
+a{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:100px;background:var(--gold);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none;transition:opacity .2s}
 a:hover{opacity:.85}
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="code">404</div>
+<main class="box">
+  <div class="code" aria-hidden="true">404</div>
+  <div class="line" aria-hidden="true"></div>
+  <div class="txt">
   <h1>
     <span lang="pt">Esta página não existe</span>
     <span lang="en">This page doesn't exist</span>
@@ -40,6 +46,7 @@ a:hover{opacity:.85}
     <span lang="pt">← Voltar ao início</span>
     <span lang="en">← Back home</span>
   </a>
-</div>
+  </div>
+</main>
 </body>
 </html>

@@ -5,26 +5,27 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carro elétrico vs gasolina · André Aguiar</title>
-<meta name="description" content="Compara o custo total de propriedade entre eléctrico e combustão. Descobre o ano de paridade, a poupança total e o CO₂ evitado.">
+<meta name="description" content="Compara o custo total de propriedade entre elétrico e combustão. Descobre o ano de paridade, a poupança total e o CO₂ evitado.">
 <meta name="author" content="André Aguiar">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://andreaguiar.org/eletrico-vs-combustao.html">
 <link rel="apple-touch-icon" href="favicon.png">
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="André Aguiar">
 <meta property="og:url" content="https://andreaguiar.org/eletrico-vs-combustao.html">
-<meta property="og:title" content="Carro eléctrico vs gasolina — André Aguiar">
-<meta property="og:description" content="Compara o custo total de propriedade entre eléctrico e combustão. Descobre o ano de paridade, a poupança total e o CO₂ evitado.">
-<meta property="og:image" content="https://andreaguiar.org/favicon.png">
+<meta property="og:title" content="Carro elétrico vs gasolina · André Aguiar">
+<meta property="og:description" content="Compara o custo total de propriedade entre elétrico e combustão. Descobre o ano de paridade, a poupança total e o CO₂ evitado.">
+<meta property="og:image" content="https://andreaguiar.org/assets/og.png">
 <meta property="og:locale" content="pt_PT">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Carro eléctrico vs gasolina — André Aguiar">
-<meta name="twitter:description" content="Compara o custo total entre eléctrico e combustão. Ano de paridade, poupança e CO₂ evitado.">
-<meta name="twitter:image" content="https://andreaguiar.org/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Carro elétrico vs gasolina · André Aguiar">
+<meta name="twitter:description" content="Compara o custo total entre elétrico e combustão. Ano de paridade, poupança e CO₂ evitado.">
+<meta name="twitter:image" content="https://andreaguiar.org/assets/og.png">
 <!-- Theme/lang init (prevents flash of unstyled theme) -->
 <script>(function(){var d=document.documentElement;var t=localStorage.getItem('aa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var l=localStorage.getItem('aa-lang')||'pt';d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.setAttribute('lang',l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/calc.css">
 <style>
@@ -131,8 +132,6 @@
   border-radius:var(--r);padding:1rem;
   transition:border-color .2s;
 }
-.car-block.ev{border-top:3px solid var(--c-green)}
-.car-block.ice{border-top:3px solid var(--c-orange)}
 .car-head{
   display:flex;align-items:center;gap:9px;margin-bottom:.85rem;
   padding-bottom:.7rem;border-bottom:1px solid var(--c-border);
@@ -393,7 +392,7 @@
       <span lang="en">Back to home</span>
     </a>
     <div class="nav-actions">
-      <div style="display:flex;border:1px solid var(--c-border);border-radius:8px;overflow:hidden;background:var(--c-surface)">
+      <div class="lang-toggle">
         <button class="nav-btn active" id="btnPT">PT</button>
         <button class="nav-btn" id="btnEN">EN</button>
       </div>
@@ -405,7 +404,7 @@
   </nav>
   <div class="hero-body">
     <h1>
-      <span lang="pt">Eléctrico ou <em>combustão</em>?</span>
+      <span lang="pt">Elétrico ou <em>combustão</em>?</span>
       <span lang="en">Electric or <em>combustion</em>?</span>
     </h1>
     <p class="hero-sub">
@@ -475,7 +474,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <div>
-            <div class="car-name"><span lang="pt">Eléctrico</span><span lang="en">Electric</span></div>
+            <div class="car-name"><span lang="pt">Elétrico</span><span lang="en">Electric</span></div>
             <div class="car-name-sub">EV</div>
           </div>
         </div>
@@ -585,7 +584,7 @@
       <label class="big-input" for="comb-num">
         <span class="big-input-lbl"><span lang="pt">Combustível</span><span lang="en">Fuel</span></span>
         <div class="big-input-row">
-          <input type="number" id="comb-num" inputmode="decimal" min="0.5" max="5" step="any" value="1,75">
+          <input type="number" id="comb-num" inputmode="decimal" min="0.5" max="5" step="any" value="1.75">
           <span class="big-input-unit">€/L</span>
         </div>
       </label>
@@ -593,7 +592,7 @@
       <label class="big-input" for="kwh-casa-num">
         <span class="big-input-lbl"><span lang="pt">kWh em casa</span><span lang="en">kWh at home</span></span>
         <div class="big-input-row">
-          <input type="number" id="kwh-casa-num" inputmode="decimal" min="0.05" max="1" step="any" value="0,15">
+          <input type="number" id="kwh-casa-num" inputmode="decimal" min="0.05" max="1" step="any" value="0.15">
           <span class="big-input-unit">€/kWh</span>
         </div>
       </label>
@@ -601,7 +600,7 @@
       <label class="big-input" for="kwh-pub-num">
         <span class="big-input-lbl"><span lang="pt">kWh público</span><span lang="en">kWh public</span></span>
         <div class="big-input-row">
-          <input type="number" id="kwh-pub-num" inputmode="decimal" min="0.05" max="1.5" step="any" value="0,35">
+          <input type="number" id="kwh-pub-num" inputmode="decimal" min="0.05" max="1.5" step="any" value="0.35">
           <span class="big-input-unit">€/kWh</span>
         </div>
       </label>
@@ -636,7 +635,7 @@
     <div class="chart-wrap" id="chart"></div>
     <div class="chart-info" id="chart-info"></div>
     <div class="chart-legend">
-      <span><span class="lg-dot ev"></span><span lang="pt">Eléctrico</span><span lang="en">Electric</span></span>
+      <span><span class="lg-dot ev"></span><span lang="pt">Elétrico</span><span lang="en">Electric</span></span>
       <span><span class="lg-dot ice"></span><span lang="pt">Combustão</span><span lang="en">Combustion</span></span>
       <span><span class="lg-dot par"></span><span lang="pt">Paridade</span><span lang="en">Parity</span></span>
     </div>
@@ -704,22 +703,22 @@ const TREE_KG_YR  = 21;    // kg CO2 absorvido por árvore adulta / ano
 const T = {
   pt: {
     verdict: {
-      ev:  (s, par)  => `Eléctrico poupa <em>${s}</em>`,
+      ev:  (s, par)  => `Elétrico poupa <em>${s}</em>`,
       ice: (s)       => `Combustão poupa <em>${s}</em>`,
       tie:           '<em>Empate técnico</em>',
     },
-    verdictSubEvBE:  (y) => `ao fim de ${y}. O premium do eléctrico paga-se no <strong>${parityWord('pt')}</strong>.`,
-    verdictSubEvNoPremium: (y) => `ao fim de ${y}. O eléctrico é mais barato desde o dia 1.`,
-    verdictSubEvNeverParity: (y) => `ao fim de ${y}, mas o premium do eléctrico não se paga neste horizonte.`,
+    verdictSubEvBE:  (y) => `ao fim de ${y}. O premium do elétrico paga-se no <strong>${parityWord('pt')}</strong>.`,
+    verdictSubEvNoPremium: (y) => `ao fim de ${y}. O elétrico é mais barato desde o dia 1.`,
+    verdictSubEvNeverParity: (y) => `ao fim de ${y}, mas o premium do elétrico não se paga neste horizonte.`,
     verdictSubIce:   (y) => `ao fim de ${y}. Combustão custa menos no total.`,
     verdictSubTie:   (y) => `ao fim de ${y}. A diferença é desprezável.`,
 
-    mTcoEv: 'TCO eléctrico', mTcoEvSub: 'custo total ao fim do horizonte',
+    mTcoEv: 'TCO elétrico', mTcoEvSub: 'custo total ao fim do horizonte',
     mTcoIce: 'TCO combustão', mTcoIceSub: 'custo total ao fim do horizonte',
     mPerKmEv: 'Custo / km · EV', mPerKmEvSub: 'tudo incluído',
     mPerKmIce: 'Custo / km · ICE', mPerKmIceSub: 'tudo incluído',
 
-    barsEv: 'Eléctrico — onde vai o dinheiro',
+    barsEv: 'Elétrico — onde vai o dinheiro',
     barsIce: 'Combustão — onde vai o dinheiro',
     barPreco: 'Compra',
     barEnergia: 'Energia',
@@ -732,17 +731,17 @@ const T = {
     co2TreesPlural: (n) => `${n} árvores`,
     co2TreesSub: 'absorção anual equivalente',
 
-    chartCi: ['Ano', 'Eléctrico', 'Combustão', 'Diferença'],
+    chartCi: ['Ano', 'Elétrico', 'Combustão', 'Diferença'],
     chartParityLabel: 'Paridade',
 
     accItems: [
       '<strong>TCO (Total Cost of Ownership):</strong> preço de compra + soma de energia, IUC, manutenção e seguro ao longo do horizonte. Não inclui valor de revenda.',
       '<strong>Custo de energia EV:</strong> consumo (kWh/100km) × km/ano × preço médio ponderado pelo mix casa/público.',
       '<strong>Custo de combustível ICE:</strong> consumo (L/100km) × km/ano × preço por litro.',
-      '<strong>Paridade:</strong> ano em que as curvas TCO se cruzam. A partir desse ano, o eléctrico fica acumuladamente mais barato.',
-      '<strong>CO₂ evitado:</strong> emissões da gasolina queimada (2,31 kg/L) menos as emissões da electricidade gerada (0,16 kg/kWh — mix português 2024 com ~75% renovável).',
+      '<strong>Paridade:</strong> ano em que as curvas TCO se cruzam. A partir desse ano, o elétrico fica acumuladamente mais barato.',
+      '<strong>CO₂ evitado:</strong> emissões da gasolina queimada (2,31 kg/L) menos as emissões da eletricidade gerada (0,16 kg/kWh — mix português 2024 com ~75% renovável).',
       '<strong>Equivalente em árvores:</strong> uma árvore adulta absorve cerca de 21 kg de CO₂ por ano. Indica quantas árvores em pleno crescimento durante 1 ano seriam necessárias para absorver o mesmo CO₂ evitado.',
-      '<strong>Já tenho um carro:</strong> se já possuis um carro a combustão e queres comparar apenas os custos correntes de mudar para eléctrico, coloca o preço do ICE a 0 com o botão "Já tenho". O TCO do ICE passa a considerar só energia, IUC, manutenção e seguro.',
+      '<strong>Já tenho um carro:</strong> se já possuis um carro a combustão e queres comparar apenas os custos correntes de mudar para elétrico, coloca o preço do ICE a 0 com o botão "Já tenho". O TCO do ICE passa a considerar só energia, IUC, manutenção e seguro.',
     ],
     fcells: [
       {l:'Premissas EV', v:'Mix elétrico PT: 0,16 kg CO₂/kWh<br>Isento de IUC (CIUC art. 5.º)<br>Manutenção baixa (sem óleo, travões duram mais)'},
@@ -870,10 +869,10 @@ function validate() {
     {id:'km-num',       lbl: L?'Quilómetros / ano':'Kilometres / year'},
     {id:'anos-num',     lbl: L?'Horizonte (anos)':'Horizon (years)'},
     {id:'casa-num',     lbl: L?'% Carregamento em casa':'% Home charging'},
-    {id:'ev-preco',     lbl: L?'Preço do eléctrico':'EV price'},
-    {id:'ev-cons',      lbl: L?'Consumo do eléctrico':'EV consumption'},
-    {id:'ev-manut',     lbl: L?'Manutenção do eléctrico':'EV maintenance'},
-    {id:'ev-seguro',    lbl: L?'Seguro do eléctrico':'EV insurance'},
+    {id:'ev-preco',     lbl: L?'Preço do elétrico':'EV price'},
+    {id:'ev-cons',      lbl: L?'Consumo do elétrico':'EV consumption'},
+    {id:'ev-manut',     lbl: L?'Manutenção do elétrico':'EV maintenance'},
+    {id:'ev-seguro',    lbl: L?'Seguro do elétrico':'EV insurance'},
     {id:'ice-preco',    lbl: L?'Preço da combustão':'ICE price'},
     {id:'ice-cons',     lbl: L?'Consumo da combustão':'ICE consumption'},
     {id:'ice-iuc',      lbl: L?'IUC da combustão':'ICE road tax'},
@@ -1036,7 +1035,7 @@ function calc() {
         ? `ano <strong>${py}</strong>`
         : `year <strong>${py}</strong>`;
       subTxt = (lang === 'pt'
-        ? `ao fim de ${horizonTxt}. O premium do eléctrico paga-se no ${pyTxt}.`
+        ? `ao fim de ${horizonTxt}. O premium do elétrico paga-se no ${pyTxt}.`
         : `over ${horizonTxt}. The EV premium is paid back in ${pyTxt}.`);
     } else if (!initialEvHigher) {
       subTxt = t.verdictSubEvNoPremium(horizonTxt);
@@ -1049,7 +1048,7 @@ function calc() {
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <div class="verdict-text">
-          <div class="verdict-title"><span lang="pt">Eléctrico vence</span><span lang="en">Electric wins</span></div>
+          <div class="verdict-title"><span lang="pt">Elétrico vence</span><span lang="en">Electric wins</span></div>
           <div class="verdict-main">${t.verdict.ev(eur0(diff))}</div>
           <div class="verdict-sub">${subTxt}</div>
         </div>
@@ -1326,6 +1325,7 @@ function renderQuick() {
   el.addEventListener('focus', () => {
     const v = readMoney(id, 0, 0, 1e9);
     el.value = v || '';
+    setTimeout(() => { if (document.activeElement === el) el.select(); }, 0);
   });
   el.addEventListener('input', () => { calc(); });
   el.addEventListener('blur', () => {

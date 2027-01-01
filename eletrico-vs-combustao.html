@@ -1315,8 +1315,8 @@ function renderQuick() {
   mk('quick-km',       t.quickKm,       'km-num',       v => fmtMoney(v));
   mk('quick-anos',     t.quickAnos,     'anos-num',     v => v.toString());
   mk('quick-casa',     t.quickCasa,     'casa-num',     v => v.toString());
-  mk('quick-comb',     t.quickComb,     'comb-num',     v => v.toString().replace('.', ','));
-  mk('quick-kwh-casa', t.quickKwhCasa,  'kwh-casa-num', v => v.toString().replace('.', ','));
+  mk('quick-comb',     t.quickComb,     'comb-num',     v => v.toString());
+  mk('quick-kwh-casa', t.quickKwhCasa,  'kwh-casa-num', v => v.toString());
 }
 
 // ── EVENTS ──

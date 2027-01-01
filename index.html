@@ -36,6 +36,7 @@
       --muted:   #4A7A5C;
       --hint:    #7A9E8A;
       --gold:    #C85218;
+      --mass:    #E2D8C8;
     }
     [data-theme="dark"] {
       --bg:      #152514;
@@ -47,6 +48,7 @@
       --muted:   #8ABAA0;
       --hint:    #507A65;
       --gold:    #E86820;
+      --mass:    #1C341B;
     }
     [data-lang="pt"] [lang="en"] { display: none; }
     [data-lang="en"] [lang="pt"] { display: none; }
@@ -60,6 +62,7 @@
       transition: background .3s, color .3s;
     }
     a { color: inherit; }
+    main { overflow-x: clip; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 32px; }
     header {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
@@ -89,25 +92,28 @@
     .i-sun, .i-moon { display: none; }
     [data-theme="light"] .i-sun  { display: block; }
     [data-theme="dark"]  .i-moon { display: block; }
-    .sec { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    .sec:last-of-type { border-bottom: none; }
+    .sec { padding: 88px 0; position: relative; isolation: isolate; }
+    /* Ellipse borders taper to nothing at the ends, so the horizon has no hard edge */
+    .sec:not(:last-of-type)::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -18px; height: 36px;
+      border-radius: 50%; border-top: 1.5px solid var(--border2); pointer-events: none;
+    }
+    .sec:nth-of-type(odd)::after { border-top: none; border-bottom: 1.5px solid var(--border2); }
     .sec-label {
       font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 32px;
       display: flex; align-items: center; gap: 12px;
     }
-    .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    .sec-label::before { content: ''; width: 18px; height: 9px; border-radius: 9px 9px 0 0; background: var(--gold); flex-shrink: 0; }
     .btn-solid { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 14px 28px; border-radius: 100px; border: none; background: var(--gold); color: var(--bg); text-decoration: none; transition: opacity .2s, transform .2s; }
     .btn-solid:hover { opacity: .88; transform: translateY(-1px); }
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 13px 26px; border-radius: 100px; border: 1px solid var(--border2); background: transparent; color: var(--muted); text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
     .hero {
-      border-bottom: 1px solid var(--border);
-      position: relative; overflow: hidden;
-      display: block;
+      position: relative; isolation: isolate;
     }
     .hero-main {
-      padding: 120px 0 88px 0;
+      padding: 120px 0 128px;
       position: relative; z-index: 1;
     }
     .hero-name {
@@ -117,14 +123,16 @@
     }
     .hero-name .n1 { display: block; font-size: clamp(64px, 12vw, 156px); color: var(--text); }
     .hero-name .n2 { display: block; font-size: clamp(64px, 12vw, 156px); font-style: italic; color: var(--gold); margin-left: clamp(24px, 5vw, 72px); }
-    .hero-arch {
-      position: absolute; left: 0; right: 0; bottom: -2px;
-      width: 100%; pointer-events: none; z-index: 0;
+    .hero-dome {
+      position: absolute; z-index: -1; right: -40px; bottom: 20px;
+      width: 600px; height: 300px; border-radius: 300px 300px 0 0; background: var(--mass);
     }
-    .hero-marks {
-      position: absolute; inset: 0;
-      pointer-events: none; z-index: 0;
-      width: 100%; height: 100%;
+    .hero-ground {
+      position: absolute; z-index: -1; left: 50%; bottom: -90px; transform: translateX(-50%);
+      width: 130vw; height: 180px; border-radius: 50%;
+      background: var(--bg); border-top: 2px solid var(--gold);
+      transition: background .3s;
+      clip-path: inset(0 0 50% 0);
     }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
     .about-left h2 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; letter-spacing: -.015em; color: var(--text); line-height: 1.15; margin-bottom: 18px; }
@@ -132,6 +140,7 @@
     .about-left p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
     .about-left p:last-of-type { margin-bottom: 0; }
     .about-left strong { color: var(--text); font-weight: 500; }
+    #sobre { padding-top: 40px; }
     .about-right { display: flex; flex-direction: column; gap: 10px; }
     .link-card { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .2s, background .2s; }
     .link-card:hover { border-color: var(--gold); background: var(--surface2); }
@@ -139,16 +148,16 @@
     .lc-sub   { font-size: 12px; color: var(--hint); margin-top: 2px; }
     .lc-arrow { font-size: 14px; color: var(--hint); transition: transform .2s, color .2s; }
     .link-card:hover .lc-arrow { transform: translate(2px,-2px); color: var(--gold); }
-    .notion-feature { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 20px; padding: 40px; background: var(--surface); }
+    .notion-feature { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; border: 1px solid var(--border); border-radius: 20px; padding: 40px; background: var(--surface); overflow: hidden; }
     .notion-text h2 { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: 400; letter-spacing: -.015em; color: var(--text); line-height: 1.15; margin-bottom: 14px; }
     .notion-text h2 em { font-style: italic; color: var(--gold); }
     .notion-text p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
     .notion-text p:last-of-type { margin-bottom: 0; }
     .notion-text strong { color: var(--text); font-weight: 500; }
     .notion-ctas { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .notion-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 20px; padding: 28px 32px; background: var(--bg); min-width: 148px; text-align: center; }
-    .notion-badge-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 52px; font-weight: 400; color: var(--gold); line-height: 1; letter-spacing: -.02em; }
-    .notion-badge-lbl { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--hint); margin-top: 8px; }
+    .notion-badge { align-self: end; width: 280px; height: 140px; margin-bottom: -40px; border-radius: 140px 140px 0 0; background: var(--gold); color: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24px; }
+    .notion-badge-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 56px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+    .notion-badge-lbl { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; margin-top: 6px; }
     .design-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .design-card { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); overflow: hidden; text-decoration: none; display: block; transition: border-color .2s, transform .2s; }
     .design-card:hover { border-color: var(--gold); transform: translateY(-2px); }
@@ -167,7 +176,7 @@
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 12px; }
     .t-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
     .t-card:hover { border-color: var(--gold); background: var(--surface2); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
-    .t-icon { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; flex-shrink: 0; transition: border-color .2s; }
+    .t-icon { width: 40px; height: 44px; border-radius: 20px 20px 6px 6px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; flex-shrink: 0; transition: border-color .2s; }
     .t-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .t-card:hover .t-icon { border-color: var(--gold); }
     .t-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 15px; color: var(--gold); letter-spacing: .01em; margin-bottom: 8px; }
@@ -180,37 +189,33 @@
     .t-card.soon { pointer-events: none; opacity: .72; }
     .t-card.soon:hover { border-color: var(--border); background: var(--surface); transform: none; }
     .t-soon {
-      display: inline-flex; align-items: center; gap: 5px;
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
       font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
       color: var(--gold); background: transparent;
       border: 1px solid var(--gold); border-radius: 20px;
       padding: 3px 10px; margin-bottom: 10px;
     }
-    body { counter-reset: section; }
-    .sec { counter-increment: section; position: relative; overflow: hidden; }
-    .sec::after {
-      content: '0' counter(section);
-      position: absolute; right: -10px; bottom: -30px;
-      font-family: 'Instrument Serif', serif;
-      font-size: 240px; font-style: italic;
-      color: var(--gold); opacity: .06;
-      line-height: 1; pointer-events: none; user-select: none;
-      letter-spacing: -.04em;
+    .ground { position: relative; isolation: isolate; overflow: hidden; padding-top: 72px; }
+    .ground::before {
+      content: ''; position: absolute; z-index: -1; left: 50%; top: 0; transform: translateX(-50%);
+      width: 130vw; height: 400px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; background: var(--mass);
     }
-    footer { border-top: 1px solid var(--border); padding: 30px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer { padding: 24px 0 36px; display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 12px; }
     .f-left { display: flex; align-items: center; gap: 8px; }
-    footer p { font-size: 12px; color: var(--hint); }
-    footer a { color: var(--hint); text-decoration: none; transition: color .2s; }
-    footer a:hover { color: var(--muted); }
+    footer p { font-size: 12px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--text); }
     .hidden-link { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--border); margin-left: 10px; opacity: .35; transition: opacity .2s, background .2s, transform .2s; vertical-align: middle; }
     .hidden-link:hover { opacity: 1; background: var(--gold); transform: scale(1.4); }
     @media (max-width: 720px) {
       .wrap { padding: 0 20px; }
       header { top: 12px; width: calc(100% - 32px); }
       .topbar { padding: 10px 16px; border-radius: 100px; }
-      .hero { min-height: 380px; }
-      .hero-main { padding-top: 88px; }
-      .hero-bottom { flex-direction: column; align-items: flex-start; padding-bottom: 36px; gap: 20px; }
+      .sec { padding: 64px 0; }
+      .hero-main { padding: 104px 0 96px; }
+      .hero-dome { width: 300px; height: 150px; right: -70px; }
+      .hero-ground { bottom: -40px; height: 80px; }
+      .notion-badge { width: 240px; height: 120px; margin: 0 auto -28px; padding-bottom: 18px; }
       .hero-name .n2 { margin-left: clamp(16px, 3vw, 32px); }
       .about-grid { grid-template-columns: 1fr; gap: 36px; }
       .notion-feature { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
@@ -268,11 +273,8 @@
 <main>
 <div class="wrap">
   <section class="hero">
-    <!-- Niemeyer dome — PCF-inspired circle, bottom-right -->
-    <svg class="hero-marks" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-      <circle cx="860" cy="560" r="360" stroke="var(--gold)" stroke-width="1.2" opacity=".28"/>
-      <circle cx="860" cy="560" r="275" stroke="var(--gold)" stroke-width=".6" opacity=".14"/>
-    </svg>
+    <div class="hero-dome" aria-hidden="true"></div>
+    <div class="hero-ground" aria-hidden="true"></div>
 
     <div class="hero-main">
       <div class="hero-name">
@@ -281,12 +283,6 @@
       </div>
     </div>
 
-
-    <!-- Niemeyer arch -->
-    <svg class="hero-arch" viewBox="0 0 960 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M -60 125 Q 480 -40 1020 125" stroke="var(--gold)" stroke-width="2" opacity=".5"/>
-      <path d="M 60 125 Q 480 10 900 125" stroke="var(--gold)" stroke-width=".8" opacity=".22"/>
-    </svg>
   </section>
   <section class="sec" id="sobre">
     <p class="sec-label" lang="pt">sobre mim</p>
@@ -328,8 +324,8 @@
     <div class="notion-feature">
       <div class="notion-text">
         <h2><span lang="pt">Organização pessoal,<br><em>simplificada.</em></span><span lang="en">Personal organisation,<br><em>simplified.</em></span></h2>
-        <p lang="pt">Crio <strong>templates Notion</strong> focados em produtividade e organização do dia a dia. Disponíveis gratuitamente no Notion Marketplace — desenhados com atenção ao detalhe.</p>
-        <p lang="en">I build <strong>Notion templates</strong> focused on productivity and day-to-day organisation. Available for free on the Notion Marketplace — designed with care.</p>
+        <p lang="pt">Crio <strong>templates Notion</strong> focados em produtividade e organização do dia a dia. Disponíveis gratuitamente no Notion Marketplace, desenhados com atenção ao detalhe.</p>
+        <p lang="en">I build <strong>Notion templates</strong> focused on productivity and day-to-day organisation. Available for free on the Notion Marketplace, designed with care.</p>
 
         <div class="notion-ctas">
           <a class="btn-solid" href="https://app.notion.com/marketplace/profiles/andreaguiar" target="_blank" rel="noopener"><span lang="pt">Ver no Notion Marketplace ↗</span><span lang="en">View on Notion Marketplace ↗</span></a>
@@ -423,7 +419,7 @@
 
       <a class="t-card" href="leitor-tensao.html">
         <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
-        <span class="t-num">06</span>
+        <span class="t-num">05</span>
         <h3 lang="pt">Leitor de tensão</h3>
         <h3 lang="en">Blood pressure reader</h3>
         <p lang="pt">Classifica a tensão arterial segundo a escala europeia (ESH 2023) e mostra no gráfico onde fica a tua leitura.</p>
@@ -449,10 +445,12 @@
 </div>
 </main>
 
+<div class="ground">
 <div class="wrap">
   <footer>
     <p><a href="mailto:me@andreaguiar.org">me@andreaguiar.org</a> · <a href="cv.html">CV</a> · <a href="https://www.behance.net/andreaguiar007" target="_blank" rel="noopener">Behance</a><a class="hidden-link" href="crencas-e-curas.html" aria-label="Crenças e Curas" title="Crenças e Curas"></a></p>
   </footer>
+</div>
 </div>
 
 <button class="back-top" id="backTop" aria-label="Voltar ao topo">
